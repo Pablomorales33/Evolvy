@@ -161,7 +161,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
             </div>
 
             {/* Video preview / hero update */}
-            <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-black border border-white/10 flex items-center justify-center group cursor-pointer">
+            <div className="keep-dark relative aspect-[16/9] rounded-2xl overflow-hidden bg-black border border-white/10 flex items-center justify-center group cursor-pointer">
               <img
                 src="/images/hero-arms-core.jpg"
                 alt="Coach Video"

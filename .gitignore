@@ -16,3 +16,12 @@ coverage/
 .idea/
 Thumbs.db
 
+# Release bundles, signing keys & heavy media
+*.aab
+*.jks
+*.keystore
+play_store_assets/test_play_mask.png
+marketing/broll_gym/
+marketing/output/
+marketing/music/
+

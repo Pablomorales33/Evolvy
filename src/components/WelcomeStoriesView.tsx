@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import confetti from "canvas-confetti";
 import { useLanguage } from "../context/LanguageContext";
 import { haptic } from "../lib/native";
+import { getDefaultPricing, getLocalizedPricing, LocalizedPricing } from "../lib/billing";
 import { OnboardingPreferences } from "../types";
 import {
   Dumbbell,
@@ -21,6 +22,9 @@ import {
   Target,
   Clock,
   Lock,
+  Star,
+  Bell,
+  Check,
 } from "lucide-react";
 
 interface WelcomeStoriesViewProps {
@@ -28,7 +32,7 @@ interface WelcomeStoriesViewProps {
   onRequestProUpgrade?: (planType: "annual" | "monthly") => void;
 }
 
-type OnboardingStage = "stories" | "quiz" | "calculating" | "reveal";
+type OnboardingStage = "stories" | "quiz" | "calculating" | "reveal" | "trial";
 
 interface StorySlide {
   id: number;
@@ -64,6 +68,18 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
   // Calculating State (Labor Illusion)
   const [calcProgress, setCalcProgress] = useState<number>(0);
   const [calcStatusIndex, setCalcStatusIndex] = useState<number>(0);
+  const [pricing, setPricing] = useState<LocalizedPricing>(() => getDefaultPricing(es));
+
+  useEffect(() => {
+    setPricing(getDefaultPricing(es));
+    let active = true;
+    getLocalizedPricing(es).then((live) => {
+      if (active) setPricing(live);
+    });
+    return () => {
+      active = false;
+    };
+  }, [es]);
 
   const SLIDES: StorySlide[] = [
     {
@@ -250,7 +266,7 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
     const currentSlide = SLIDES[currentSlideIndex];
 
     return (
-      <div className="fixed inset-0 z-50 bg-black text-white flex flex-col justify-between overflow-hidden select-none">
+      <div className="keep-dark fixed inset-0 z-50 bg-black text-white flex flex-col justify-between overflow-hidden select-none">
         {/* Full-bleed background with cinematic video or poster */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <AnimatePresence mode="popLayout">
@@ -397,7 +413,7 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
     const TOTAL_QUIZ_STEPS = 5;
 
     return (
-      <div className="fixed inset-0 z-50 bg-[#0a0a0a] text-white flex flex-col justify-between overflow-y-auto px-4 py-5 pt-safe pb-safe select-none relative">
+      <div className="keep-dark fixed inset-0 z-50 bg-[#0a0a0a] text-white flex flex-col justify-between overflow-y-auto px-4 py-5 pt-safe pb-safe select-none relative">
         {/* Subtle moody gym background video */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-20">
           <video
@@ -907,7 +923,7 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
     ];
 
     return (
-      <div className="fixed inset-0 z-50 bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-6 text-center select-none">
+      <div className="keep-dark fixed inset-0 z-50 bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-6 text-center select-none">
         <div className="max-w-md w-full flex flex-col items-center gap-7">
           {/* Pulsing Mascot Hologram */}
           <div className="relative">
@@ -963,127 +979,350 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
   }
 
   // =========================================================================
-  // RENDER: STAGE 4 - THE REVEAL & VALUE PAYOFF (GOOGLE PLAY READY)
+  // RENDER: STAGE 4A - THE PLAN REVEAL (CLEAN, FOCUSED EMOTIONAL PAYOFF)
+  // =========================================================================
+  if (stage === "reveal") {
+    return (
+      <div className="keep-dark fixed inset-0 z-50 bg-[#07090b] text-white flex flex-col justify-between overflow-y-auto p-4 sm:p-6 pt-safe pb-safe select-none">
+        <header className="max-w-xl mx-auto w-full flex items-center justify-between pb-3 border-b border-white/10">
+          <div className="flex items-center gap-2">
+            <img src="/images/evolvy-icon.png" alt="Evolvy" className="w-7 h-7 object-contain" />
+            <span className="font-display italic text-[#d7ff00] text-lg font-black tracking-wider">
+              // EVOLVY BLUEPRINT
+            </span>
+          </div>
+          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase">
+            {es ? "PLAN 100% PERSONALIZADO" : "CUSTOM PLAN READY"}
+          </span>
+        </header>
+
+        <main className="max-w-xl mx-auto w-full py-4 flex-1 flex flex-col justify-center gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="space-y-4"
+          >
+            {/* Card 1: Matched Coach & Blueprint Summary */}
+            <div className="card p-4 sm:p-5 border-2 border-[#d7ff00]/40 shadow-[0_0_30px_rgba(215,255,0,0.18)] relative overflow-hidden bg-gradient-to-b from-[#141a1f] to-[#0a0c0e] rounded-3xl">
+              <div className="absolute top-0 right-0 bg-[#d7ff00] text-black text-[10px] font-black uppercase px-3 py-1 rounded-bl-xl tracking-wider">
+                {match.tag}
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <div className="w-16 h-20 sm:w-20 sm:h-24 rounded-2xl overflow-hidden border border-white/20 relative flex-shrink-0 shadow-lg">
+                  <img src={match.avatar} alt={match.coachName} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <span className="absolute bottom-1.5 left-1.5 text-[8px] font-black uppercase text-[#d7ff00]">
+                    COACH
+                  </span>
+                </div>
+
+                <div className="space-y-1 flex-1">
+                  <span className="text-[10px] font-mono text-[#8e8e93] uppercase tracking-wider">
+                    {es ? "EQUIPO Y COACH ASIGNADO" : "ASSIGNED COHORT & COACH"}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-black font-['Montserrat'] text-white tracking-wide">{match.teamName}</h3>
+                  <p className="text-xs font-bold text-[#d7ff00]">{match.coachName}</p>
+                  <p className="text-[11px] text-[#cbd5e1] leading-tight">{match.coachTitle}</p>
+                </div>
+              </div>
+
+              {/* Split breakdown */}
+              <div className="mt-3.5 pt-3 border-t border-white/10 grid grid-cols-2 gap-2 text-xs">
+                <div className="bg-[#0a0a0a] p-2.5 rounded-xl border border-white/5">
+                  <span className="text-[10px] text-[#8e8e93] block font-mono">{es ? "FRECUENCIA" : "FREQUENCY"}</span>
+                  <span className="font-extrabold text-white text-sm">
+                    {selectedDays} {es ? "Días / Sem." : "Days / Wk"}
+                  </span>
+                </div>
+                <div className="bg-[#0a0a0a] p-2.5 rounded-xl border border-white/5">
+                  <span className="text-[10px] text-[#8e8e93] block font-mono">{es ? "NIVEL" : "LEVEL"}</span>
+                  <span className="font-extrabold text-[#d7ff00] text-sm">
+                    {selectedExp}
+                  </span>
+                </div>
+              </div>
+
+              {/* Routine Assigned Badge */}
+              <div className="mt-2.5 bg-white/5 p-2.5 rounded-xl border border-white/10 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-[#d7ff00]" />
+                  <span className="text-xs font-bold text-white truncate max-w-[240px]">{match.splitName}</span>
+                </div>
+                <span className="text-[10px] text-[#d7ff00] font-mono font-bold shrink-0">100% LISTO</span>
+              </div>
+            </div>
+
+            {/* Card 2: Interactive 90-Day Transformation Projection */}
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0e141a] to-[#07090b] border border-white/10 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-[#d7ff00]" />
+                  <span className="text-xs font-black uppercase text-white font-['Montserrat'] tracking-wider">
+                    {es ? "Proyección de Fuerza & Masa Muscular" : "Strength & Muscle Projection"}
+                  </span>
+                </div>
+                <span className="px-2 py-0.5 rounded-full bg-[#d7ff00]/15 text-[#d7ff00] text-[9px] font-mono font-bold">
+                  90 DÍAS
+                </span>
+              </div>
+
+              {/* SVG Progress Graph */}
+              <div className="relative pt-1 pb-2">
+                <svg viewBox="0 0 320 100" className="w-full h-24 overflow-visible">
+                  <defs>
+                    <linearGradient id="glowLineGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#d7ff00" stopOpacity="0.4" />
+                      <stop offset="100%" stopColor="#d7ff00" stopOpacity="1" />
+                    </linearGradient>
+                    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#d7ff00" stopOpacity="0.25" />
+                      <stop offset="100%" stopColor="#d7ff00" stopOpacity="0.0" />
+                    </linearGradient>
+                  </defs>
+
+                  <line x1="0" y1="20" x2="320" y2="20" stroke="#ffffff" strokeOpacity="0.05" strokeDasharray="3 3" />
+                  <line x1="0" y1="55" x2="320" y2="55" stroke="#ffffff" strokeOpacity="0.05" strokeDasharray="3 3" />
+                  <line x1="0" y1="90" x2="320" y2="90" stroke="#ffffff" strokeOpacity="0.08" />
+
+                  <path d="M 10 85 Q 160 82 310 78" fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="4 4" />
+                  <text x="140" y="74" fill="#94a3b8" fontSize="8" fontFamily="sans-serif">
+                    {es ? "Entrenar sin plan ni sobrecarga (+3%)" : "Without progressive overload (+3%)"}
+                  </text>
+
+                  <path d="M 10 85 C 90 75, 170 45, 310 18 L 310 90 L 10 90 Z" fill="url(#areaGrad)" />
+                  <path d="M 10 85 C 90 75, 170 45, 310 18" fill="none" stroke="url(#glowLineGrad)" strokeWidth="3.5" strokeLinecap="round" />
+
+                  <circle cx="10" cy="85" r="3.5" fill="#ffffff" />
+                  <circle cx="160" cy="50" r="3.5" fill="#d7ff00" />
+                  <circle cx="310" cy="18" r="5" fill="#d7ff00" stroke="#ffffff" strokeWidth="2" />
+                  <text x="310" y="10" fill="#d7ff00" fontSize="9" fontWeight="bold" textAnchor="end" fontFamily="sans-serif">
+                    +38% {es ? "GANANCIA ESTIMADA" : "PROJECTED GAINS"}
+                  </text>
+                </svg>
+
+                <div className="flex justify-between text-[10px] font-mono text-[#8e8e93] pt-1">
+                  <span>{es ? "Día 1 (Hoy)" : "Day 1 (Today)"}</span>
+                  <span>{es ? "Día 30 (Primer PR)" : "Day 30 (First PR)"}</span>
+                  <span className="text-[#d7ff00] font-bold">{es ? "Día 90 (Transformación)" : "Day 90 (Peak)"}</span>
+                </div>
+              </div>
+
+              <div className="bg-[#d7ff00]/10 border border-[#d7ff00]/25 rounded-xl p-2.5 flex items-center gap-2.5 text-[11px] text-[#e2e8f0]">
+                <Sparkles className="w-4 h-4 text-[#d7ff00] shrink-0" />
+                <span>
+                  {es
+                    ? "El 94% de los atletas rompen su récord personal (PR) durante las primeras 3 semanas con el algoritmo de sobrecarga."
+                    : "94% of lifters break a personal record (PR) in their first 3 weeks using adaptive progressive overload."}
+                </span>
+              </div>
+            </div>
+          </motion.div>
+        </main>
+
+        {/* Single focused CTA to move to 4B (Trial Offer) */}
+        <footer className="max-w-xl mx-auto w-full pt-3 pb-1">
+          <button
+            id="onboarding-reveal-continue-btn"
+            type="button"
+            onClick={() => {
+              haptic.medium();
+              setStage("trial");
+            }}
+            className="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#c6eb00] via-[#d7ff00] to-[#b8e600] text-[#0a0a0a] font-['Montserrat'] font-black text-sm sm:text-base tracking-wider uppercase hover:brightness-110 active:scale-[0.99] transition-all shadow-[0_10px_35px_rgba(215,255,0,0.4)] flex items-center justify-center gap-2"
+          >
+            <span>{es ? "DESBLOQUEAR MI PLAN PERSONALIZADO" : "UNLOCK MY PERSONALIZED PLAN"}</span>
+            <ArrowRight className="w-5 h-5" />
+          </button>
+        </footer>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // RENDER: STAGE 4B - FOCUSED 7-DAY FREE TRIAL PAYOFF (LADDER / RUNNA FLOW)
   // =========================================================================
   return (
-    <div className="fixed inset-0 z-50 bg-[#0a0a0a] text-white flex flex-col justify-between overflow-y-auto p-4 sm:p-6 pt-safe pb-safe select-none">
+    <div className="keep-dark fixed inset-0 z-50 bg-[#07090b] text-white flex flex-col justify-between overflow-y-auto p-4 sm:p-6 pt-safe pb-safe select-none">
       <header className="max-w-xl mx-auto w-full flex items-center justify-between pb-3 border-b border-white/10">
-        <div className="flex items-center gap-2">
-          <img src="/images/evolvy-icon.png" alt="Evolvy" className="w-7 h-7 object-contain" />
-          <span className="font-display italic text-[#d7ff00] text-lg font-black tracking-wider">
-            // EVOLVY BLUEPRINT
-          </span>
-        </div>
-        <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase">
-          {es ? "PLAN GENERADO" : "MATCH READY"}
+        <button
+          type="button"
+          onClick={() => {
+            haptic.selection();
+            setStage("reveal");
+          }}
+          className="flex items-center gap-1.5 text-xs font-bold text-[#a1a1a6] hover:text-white transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>{es ? "Mi Plan" : "My Plan"}</span>
+        </button>
+        <span className="px-2.5 py-0.5 rounded-full bg-[#d7ff00]/15 text-[#d7ff00] border border-[#d7ff00]/30 text-[10px] font-black uppercase">
+          {es ? "7 DÍAS GRATIS • SIN RIESGO" : "7 DAYS FREE • ZERO RISK"}
         </span>
       </header>
 
-      <main className="max-w-xl mx-auto w-full py-3 flex-1 flex flex-col justify-center gap-4">
+      <main className="max-w-xl mx-auto w-full py-4 flex-1 flex flex-col justify-center gap-4">
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4 }}
-          className="space-y-3"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="space-y-4"
         >
-          {/* Card Matched */}
-          <div className="card p-5 border-2 border-[#d7ff00] shadow-[0_0_35px_rgba(215,255,0,0.25)] relative overflow-hidden bg-gradient-to-b from-[#141a1f] to-[#0a0c0e] rounded-3xl">
-            <div className="absolute top-0 right-0 bg-[#d7ff00] text-black text-[10px] font-black uppercase px-3 py-1 rounded-bl-xl tracking-wider">
-              {match.tag}
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="w-20 h-24 rounded-2xl overflow-hidden border border-white/20 relative flex-shrink-0 shadow-lg">
-                <img src={match.avatar} alt={match.coachName} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <span className="absolute bottom-1.5 left-1.5 text-[8px] font-black uppercase text-[#d7ff00]">
-                  COACH
-                </span>
-              </div>
-
-              <div className="space-y-1 flex-1">
-                <span className="text-[10px] font-mono text-[#8e8e93] uppercase tracking-wider">
-                  {es ? "EQUIPO ASIGNADO" : "ASSIGNED COHORT"}
-                </span>
-                <h3 className="text-xl font-black font-['Montserrat'] text-white tracking-wide">{match.teamName}</h3>
-                <p className="text-xs font-bold text-[#d7ff00]">{match.coachName}</p>
-                <p className="text-[11px] text-[#cbd5e1] leading-tight">{match.coachTitle}</p>
-              </div>
-            </div>
-
-            {/* Split breakdown */}
-            <div className="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 gap-2 text-xs">
-              <div className="bg-[#0a0a0a] p-2.5 rounded-xl border border-white/5">
-                <span className="text-[10px] text-[#8e8e93] block font-mono">{es ? "FRECUENCIA" : "FREQUENCY"}</span>
-                <span className="font-extrabold text-white text-sm">
-                  {selectedDays} {es ? "Días / Sem." : "Days / Wk"}
-                </span>
-              </div>
-              <div className="bg-[#0a0a0a] p-2.5 rounded-xl border border-white/5">
-                <span className="text-[10px] text-[#8e8e93] block font-mono">{es ? "NIVEL" : "LEVEL"}</span>
-                <span className="font-extrabold text-[#d7ff00] text-sm">
-                  {selectedExp}
-                </span>
-              </div>
-            </div>
-
-            {/* Routine Assigned Badge */}
-            <div className="mt-3 bg-white/5 p-3 rounded-xl border border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-[#d7ff00]" />
-                <span className="text-xs font-bold text-white">{match.splitName}</span>
-              </div>
-              <span className="text-[10px] text-[#d7ff00] font-mono font-bold">100% LISTO</span>
-            </div>
+          {/* Concise Headline */}
+          <div className="space-y-1 text-center">
+            <h2 className="text-2xl sm:text-[28px] font-black font-['Montserrat'] text-white leading-tight">
+              {es
+                ? `Prueba ${match.teamName} gratis durante 7 días`
+                : `Try ${match.teamName} free for 7 days`}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#a1a1a6]">
+              {es
+                ? `Hoy pagas ${pricing.zeroToday}. Luego solo ${pricing.annualPerMonth}/mes facturado anualmente.`
+                : `Pay ${pricing.zeroToday} today. Then just ${pricing.annualPerMonth}/mo billed annually.`}
+            </p>
           </div>
 
-          {/* Google Play 7-Day Free Trial Offer Card */}
-          <div className="bg-[#12161a] p-4 rounded-2xl border border-[#d7ff00]/30 shadow-[0_0_20px_rgba(215,255,0,0.15)] flex flex-col gap-2.5">
-            <div className="flex items-center justify-between">
+          {/* Card 3: The 7-Day Free Trial Timeline (100% localized currency) */}
+          <div className="bg-[#10151a] p-4 rounded-2xl border border-[#d7ff00]/30 shadow-[0_0_25px_rgba(215,255,0,0.12)] space-y-3.5">
+            <div className="flex items-center justify-between pb-1 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-[#d7ff00]" />
-                <span className="text-xs font-black text-white uppercase tracking-wider font-['Montserrat']">
-                  {es ? "Prueba de 7 Días Incluida" : "7-Day Free Trial Included"}
+                <span className="text-xs font-black uppercase text-white font-['Montserrat'] tracking-wider">
+                  {es ? "Tu Prueba de 7 Días Paso a Paso" : "Your 7-Day Free Trial Timeline"}
                 </span>
               </div>
-              <span className="px-2 py-0.5 rounded-full bg-[#d7ff00] text-black text-[9px] font-black uppercase">
-                0.00€ {es ? "HOY" : "TODAY"}
+              <span className="px-2.5 py-0.5 rounded-full bg-[#d7ff00] text-black text-[9px] font-black uppercase">
+                {pricing.zeroToday} {es ? "HOY" : "TODAY"}
               </span>
             </div>
 
-            <p className="text-[11px] text-[#cbd5e1] leading-relaxed">
-              {es
-                ? "Disfruta de analíticas anatómicas ilimitadas, descansos automáticos inteligentes y entrenador IA. Cancela en cualquier momento en Google Play."
-                : "Full access to anatomical recovery maps, smart rest timers, and 24/7 AI coach. Cancel anytime in Google Play Subscriptions."}
-            </p>
+            {/* Vertical Timeline */}
+            <div className="relative pl-6 space-y-4 before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-[#d7ff00] before:via-[#00a2ff] before:to-[#d7ff00]">
+              {/* Step 1: Today */}
+              <div className="relative">
+                <div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#d7ff00] text-black flex items-center justify-center font-bold text-[10px]">
+                  ✓
+                </div>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xs font-black text-white font-['Montserrat']">
+                      {es ? "HOY: Acceso Total Ilimitado" : "TODAY: Instant Full Access"}
+                    </h4>
+                    <span className="text-[10px] font-bold text-emerald-400 font-mono">{pricing.zeroToday}</span>
+                  </div>
+                  <p className="text-[11px] text-[#cbd5e1] leading-tight mt-0.5">
+                    {es
+                      ? "Desbloquea Coach IA 24/7, mapa de fatiga anatómico y rutinas sin límites."
+                      : "Unlock 24/7 AI Coach, anatomical muscle recovery map, and unlimited routines."}
+                  </p>
+                </div>
+              </div>
 
-            <div className="flex items-center gap-1.5 text-[10px] text-[#8e8e93] font-medium pt-0.5">
-              <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M3.609 1.814L13.793 12 3.61 22.186c-.198-.198-.31-.47-.31-.762V2.576c0-.292.112-.564.31-.762zM15.207 13.414l2.486 2.485-11.895 6.81 9.409-9.295zm0-2.828l-9.41-9.295 11.895 6.81-2.485 2.485zm1.414 1.414l3.18-1.819a1.08 1.08 0 010 1.874l-3.18 1.819v-1.874z" fill="#00a2ff"/>
-              </svg>
-              <span>{es ? "Facturado de forma segura con Google Play & Google Pay" : "Billed securely with Google Play & Google Pay"}</span>
+              {/* Step 2: Day 5 */}
+              <div className="relative">
+                <div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#00a2ff] text-white flex items-center justify-center">
+                  <Bell className="w-3 h-3" />
+                </div>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xs font-black text-white font-['Montserrat']">
+                      {es ? "DÍA 5: Recordatorio Anticipado" : "DAY 5: Trial Reminder Notification"}
+                    </h4>
+                    <span className="text-[10px] font-mono text-[#00a2ff]">{es ? "AVISO" : "REMINDER"}</span>
+                  </div>
+                  <p className="text-[11px] text-[#cbd5e1] leading-tight mt-0.5">
+                    {es
+                      ? "Google Play te avisa antes de terminar la prueba. Cero cargos sorpresa."
+                      : "Google Play alerts you before the trial ends. Zero surprise charges."}
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 3: Day 7 */}
+              <div className="relative">
+                <div className="absolute -left-6 top-0.5 w-5 h-5 rounded-full bg-[#1b2229] border border-[#d7ff00] text-[#d7ff00] flex items-center justify-center">
+                  <Star className="w-3 h-3 fill-[#d7ff00]" />
+                </div>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xs font-black text-white font-['Montserrat']">
+                      {es
+                        ? `DÍA 7: Solo ${pricing.annualPerMonth} / mes`
+                        : `DAY 7: Just ${pricing.annualPerMonth} / mo`}
+                    </h4>
+                    <span className="text-[10px] font-mono text-[#d7ff00] font-black">{es ? "AHORRAS 52%" : "SAVE 52%"}</span>
+                  </div>
+                  <p className="text-[11px] text-[#cbd5e1] leading-tight mt-0.5">
+                    {es
+                      ? `${pricing.annualTotal}/año facturado anualmente. Cancela en 1 toque desde Google Play.`
+                      : `${pricing.annualTotal}/year billed annually. Cancel in 1 tap inside Google Play.`}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Google Play Security Badge */}
+            <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[10px] text-[#8e8e93]">
+              <div className="flex items-center gap-1.5">
+                <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.609 1.814L13.793 12 3.61 22.186c-.198-.198-.31-.47-.31-.762V2.576c0-.292.112-.564.31-.762zM15.207 13.414l2.486 2.485-11.895 6.81 9.409-9.295zm0-2.828l-9.41-9.295 11.895 6.81-2.485 2.485zm1.414 1.414l3.18-1.819a1.08 1.08 0 010 1.874l-3.18 1.819v-1.874z" fill="#00a2ff"/>
+                </svg>
+                <span>{es ? "Facturación protegida por Google Play" : "Billed securely via Google Play"}</span>
+              </div>
+              <span className="text-white/80 font-medium">{es ? "Cancela cuando quieras" : "Cancel anytime"}</span>
+            </div>
+          </div>
+
+          {/* Card 4: Social Proof Review */}
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-start gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#d7ff00]/20 text-[#d7ff00] font-black text-xs flex items-center justify-center shrink-0">
+              MR
+            </div>
+            <div className="space-y-1 flex-1">
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-3 h-3 text-amber-400 fill-amber-400" />
+                ))}
+                <span className="text-[10px] text-[#8e8e93] font-mono ml-1.5">{es ? "Usuario Verificado" : "Verified Lifter"}</span>
+              </div>
+              <p className="text-[11px] text-[#cbd5e1] italic leading-tight">
+                {es
+                  ? "«El mapa de recuperación muscular y la sobrecarga progresiva automática me hicieron subir 15 kg en banca en solo 6 semanas. Es la mejor inversión que he hecho en el gym.»"
+                  : "«The muscle recovery heatmap and auto progressive overload added 15kg to my bench in just 6 weeks. Best gym investment ever.»"}
+              </p>
+              <span className="text-[10px] text-[#8e8e93] block font-bold">— Marcos R., Atleta Evolvy Pro</span>
             </div>
           </div>
         </motion.div>
       </main>
 
       {/* Footer CTAs: Start Trial or Free Tier */}
-      <footer className="max-w-xl mx-auto w-full pt-2 flex flex-col gap-2">
+      <footer className="max-w-xl mx-auto w-full pt-3 pb-1 flex flex-col gap-2">
         <button
           id="finish-onboarding-trial-btn"
+          type="button"
           onClick={() => handleFinishOnboarding(true)}
-          className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#c6eb00] to-[#d7ff00] text-[#0a0a0a] font-['Montserrat'] font-extrabold text-base tracking-wider uppercase hover:brightness-110 active:scale-[0.99] transition-all shadow-[0_8px_30px_rgba(215,255,0,0.4)] flex items-center justify-center gap-2"
+          className="w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-[#c6eb00] via-[#d7ff00] to-[#b8e600] text-[#0a0a0a] font-['Montserrat'] font-black text-sm sm:text-base tracking-wider uppercase hover:brightness-110 active:scale-[0.99] transition-all shadow-[0_10px_35px_rgba(215,255,0,0.45)] flex flex-col items-center justify-center gap-0.5"
         >
-          <Sparkles className="w-5 h-5 text-black" />
-          <span>{es ? "ACTIVAR 7 DÍAS GRATIS CON GOOGLE PLAY ★" : "START 7-DAY FREE TRIAL WITH GOOGLE PLAY ★"}</span>
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-black fill-black" />
+            <span>{es ? "COMENZAR 7 DÍAS GRATIS" : "START 7-DAY FREE TRIAL"}</span>
+          </div>
+          <span className="text-[10px] font-bold text-black/75 tracking-normal normal-case">
+            {es
+              ? `${pricing.zeroToday} hoy • Luego ${pricing.annualPerMonth}/mes • Cancela en 1 clic`
+              : `${pricing.zeroToday} today • Then ${pricing.annualPerMonth}/mo • Cancel in 1 tap`}
+          </span>
         </button>
 
         <button
           id="finish-onboarding-free-btn"
+          type="button"
           onClick={() => handleFinishOnboarding(false)}
-          className="py-2.5 text-xs text-[#8e8e93] hover:text-white font-bold uppercase tracking-wider transition-colors"
+          className="py-2 text-[11px] text-[#8e8e93] hover:text-white font-semibold tracking-wide transition-colors"
         >
-          {es ? "Continuar con versión gratuita" : "Continue with free version"}
+          {es ? "Continuar con versión gratuita básica" : "Continue with basic free version"}
         </button>
       </footer>
     </div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { TopAppBar } from "./components/TopAppBar";
 import { BottomNavBar, TabId } from "./components/BottomNavBar";
-import { initNativeShell, haptic, onAndroidBackButton } from "./lib/native";
+import { haptic, onAndroidBackButton, exitNativeApp } from "./lib/native";
 import { identifyUser, purchasePlan, restorePurchases } from "./lib/billing";
 import { DashboardView } from "./components/DashboardView";
 import { WorkoutsView } from "./components/WorkoutsView";
@@ -15,6 +15,8 @@ import { WorkoutSummaryModal } from "./components/WorkoutSummaryModal";
 import { WelcomeStoriesView } from "./components/WelcomeStoriesView";
 import { AuthView } from "./components/AuthView";
 import { LegalView, LegalDocType } from "./components/LegalView";
+import { ExitConfirmModal } from "./components/ExitConfirmModal";
+import { AppWalkthrough } from "./components/AppWalkthrough";
 
 // Firebase integration
 import { auth, db } from "./firebase";
@@ -88,7 +90,6 @@ export default function App() {
   const [completedDays, setCompletedDays] = useState<number[]>([]);
 
   useEffect(() => {
-    initNativeShell();
     const handlePopState = () => {
       setActiveLegalDoc(getInitialLegalScreen());
     };
@@ -157,9 +158,19 @@ export default function App() {
   const [feed, setFeed] = useState<ActivityFeedItem[]>(INITIAL_FEED);
   const [challenges, setChallenges] = useState<DuoChallenge[]>(INITIAL_DUO_CHALLENGES);
 
-  // Modals state
+  // Modals & UX overlays state
   const [isProModalOpen, setIsProModalOpen] = useState<boolean>(false);
   const [isSummaryModalOpen, setIsSummaryModalOpen] = useState<boolean>(false);
+  const [isExitModalOpen, setIsExitModalOpen] = useState<boolean>(false);
+  const [confirmExitEnabled, setConfirmExitEnabled] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      return localStorage.getItem("evolvy_confirm_exit") !== "false";
+    } catch {
+      return true;
+    }
+  });
+  const [showWalkthrough, setShowWalkthrough] = useState<boolean>(false);
   const [lastWorkoutSummary, setLastWorkoutSummary] = useState<{
     totalVolume: number;
     elapsedSeconds: number;
@@ -167,11 +178,46 @@ export default function App() {
   }>({
     totalVolume: 0,
     elapsedSeconds: 0,
+    setsCompleted: 0,
   });
 
-  // Escuchar el botón físico/gesto de "Atrás" de Android para cerrar modales o volver a home
+  // Lanza el walkthrough interactivo la primera vez que el usuario entra a la app principal
+  useEffect(() => {
+    if (showWelcome || activeLegalDoc) return;
+    try {
+      if (localStorage.getItem("evolvy_walkthrough_completed") !== "true") {
+        const timer = window.setTimeout(() => setShowWalkthrough(true), 450);
+        return () => window.clearTimeout(timer);
+      }
+    } catch {}
+  }, [showWelcome, activeLegalDoc]);
+
+  const handleCompleteWalkthrough = () => {
+    setShowWalkthrough(false);
+    setScreen("home");
+    try {
+      localStorage.setItem("evolvy_walkthrough_completed", "true");
+    } catch {}
+  };
+
+  const handleToggleConfirmExit = (enabled: boolean) => {
+    setConfirmExitEnabled(enabled);
+    try {
+      localStorage.setItem("evolvy_confirm_exit", enabled ? "true" : "false");
+    } catch {}
+  };
+
+  // Escuchar el botón físico/gesto de "Atrás" de Android para cerrar modales, volver a home o confirmar salida
   useEffect(() => {
     const unbind = onAndroidBackButton(() => {
+      if (isExitModalOpen) {
+        setIsExitModalOpen(false);
+        return true;
+      }
+      if (showWalkthrough) {
+        handleCompleteWalkthrough();
+        return true;
+      }
       if (isProModalOpen) {
         setIsProModalOpen(false);
         return true;
@@ -192,10 +238,15 @@ export default function App() {
         setScreen("home");
         return true;
       }
-      return false; // Permite que el sistema minimice la app
+      if (confirmExitEnabled) {
+        haptic.light();
+        setIsExitModalOpen(true);
+        return true;
+      }
+      return false; // Si el usuario desactivó la confirmación en Ajustes, sale directamente
     });
     return unbind;
-  }, [isProModalOpen, activeLegalDoc, isSummaryModalOpen, screen]);
+  }, [isExitModalOpen, showWalkthrough, isProModalOpen, activeLegalDoc, isSummaryModalOpen, screen, confirmExitEnabled]);
 
   // Observe Firebase Auth state
   useEffect(() => {
@@ -615,6 +666,9 @@ export default function App() {
                 onUpdateProfile={(updated) => setUserProfile((prev) => ({ ...prev, ...updated }))}
                 onOpenPro={() => setIsProModalOpen(true)}
                 onReplayWelcome={() => setShowWelcome(true)}
+                onReplayWalkthrough={() => setShowWalkthrough(true)}
+                confirmExitEnabled={confirmExitEnabled}
+                onToggleConfirmExit={handleToggleConfirmExit}
                 onOpenLegal={handleOpenLegal}
               />
             )}
@@ -650,6 +704,28 @@ export default function App() {
         summary={lastWorkoutSummary}
         unit={unit}
         partnerName={duoPartner.name}
+        isPro={userProfile.isPro}
+        onOpenPro={() => setIsProModalOpen(true)}
+      />
+
+      {/* Dynamic Interactive Walkthrough for New Users */}
+      <AppWalkthrough
+        isOpen={showWalkthrough}
+        onNavigateScreen={(targetScreen) => {
+          setScreen(targetScreen);
+          window.scrollTo({ top: 0 });
+        }}
+        onComplete={handleCompleteWalkthrough}
+      />
+
+      {/* Android Back Button Exit Confirmation Dialog */}
+      <ExitConfirmModal
+        isOpen={isExitModalOpen}
+        onCancel={() => setIsExitModalOpen(false)}
+        onConfirmExit={() => {
+          setIsExitModalOpen(false);
+          exitNativeApp();
+        }}
       />
     </div>
   );

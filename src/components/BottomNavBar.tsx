@@ -24,7 +24,7 @@ const Icon: Record<TabId, (active: boolean) => React.ReactNode> = {
   chat: (a) => (
     <svg viewBox="0 0 24 24" className="w-[26px] h-[26px]" fill={a ? "currentColor" : "none"} stroke="currentColor" strokeWidth={1.8} strokeLinejoin="round">
       <path d="M12 3C6.9 3 3 6.6 3 11.2c0 2.5 1.2 4.7 3 6.2V21l3.4-1.9c.8.2 1.7.3 2.6.3 5.1 0 9-3.6 9-8.2S17.1 3 12 3Z" />
-      <path d="m7.5 13 3-3 2.5 2.5 3.5-3.5" stroke={a ? "#0a0a0a" : "currentColor"} fill="none" strokeLinecap="round" />
+      <path d="m7.5 13 3-3 2.5 2.5 3.5-3.5" stroke={a ? "var(--color-surface)" : "currentColor"} fill="none" strokeLinecap="round" />
     </svg>
   ),
   teams: (a) => (
@@ -38,8 +38,8 @@ const Icon: Record<TabId, (active: boolean) => React.ReactNode> = {
   profile: (a) => (
     <svg viewBox="0 0 24 24" className="w-[26px] h-[26px]" fill="none" stroke="currentColor" strokeWidth={1.8}>
       <circle cx="12" cy="12" r="9.5" fill={a ? "currentColor" : "none"} />
-      <circle cx="12" cy="10" r="3.2" fill={a ? "#0a0a0a" : "none"} stroke={a ? "#0a0a0a" : "currentColor"} />
-      <path d="M6 18.5c1.4-2.2 3.5-3.3 6-3.3s4.6 1.1 6 3.3" stroke={a ? "#0a0a0a" : "currentColor"} />
+      <circle cx="12" cy="10" r="3.2" fill={a ? "var(--color-surface)" : "none"} stroke={a ? "var(--color-surface)" : "currentColor"} />
+      <path d="M6 18.5c1.4-2.2 3.5-3.3 6-3.3s4.6 1.1 6 3.3" stroke={a ? "var(--color-surface)" : "currentColor"} />
     </svg>
   ),
   upgrade: (a) => (

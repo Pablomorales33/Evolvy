@@ -87,12 +87,13 @@
 
   html,
   body {
-    background-color: #0a0a0a;
+    background-color: var(--color-base);
     overscroll-behavior: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   body {
-    color: #ffffff;
+    color: var(--color-text);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -512,4 +513,143 @@ input[type='range']::-moz-range-track {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ==========================================================================
+   MODO CLARO (Light Theme) — Alto contraste, limpio y compatible con Volt
+   ========================================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-ink: #ffffff;
+  --color-base: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-card: #ffffff;
+  --color-card-high: #eef0f4;
+  --color-card-highest: #e2e5eb;
+  --color-hairline: rgba(17, 17, 19, 0.08);
+  --color-text: #111113;
+  --color-text-muted: #5b5e66;
+  --color-text-faint: #8e919a;
+
+  --background: #f4f5f7;
+  --surface: #f4f5f7;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f9fb;
+  --surface-container: #ffffff;
+  --surface-container-high: #eef0f4;
+  --surface-container-highest: #e2e5eb;
+  --surface-bright: #d7dbe3;
+  --on-surface: #111113;
+  --on-surface-variant: #5b5e66;
+  --outline: #8e919a;
+  --outline-variant: #d7dbe3;
+}
+
+:root[data-theme="light"] .card {
+  background: #ffffff;
+  border-color: rgba(17, 17, 19, 0.08);
+  box-shadow: 0 2px 12px rgba(17, 17, 19, 0.05);
+}
+
+:root[data-theme="light"] .card-volt {
+  background: #ffffff;
+  border-color: #6b8500;
+  box-shadow: 0 4px 16px rgba(107, 133, 0, 0.12);
+}
+
+:root[data-theme="light"] .tabbar {
+  background: rgba(255, 255, 255, 0.92);
+  border-top-color: rgba(17, 17, 19, 0.08);
+}
+
+:root[data-theme="light"] .sheet {
+  background: rgba(255, 255, 255, 0.96);
+  border-top-color: rgba(17, 17, 19, 0.08);
+}
+
+:root[data-theme="light"] .sheet-handle {
+  background: rgba(17, 17, 19, 0.22);
+}
+
+:root[data-theme="light"] .btn-ghost {
+  background: rgba(17, 17, 19, 0.04);
+  border-color: rgba(17, 17, 19, 0.18);
+  color: #111113;
+}
+
+:root[data-theme="light"] .chip {
+  background: rgba(17, 17, 19, 0.06);
+  color: #111113;
+}
+
+:root[data-theme="light"] .set-cell {
+  background: #f4f5f7;
+  border-color: rgba(17, 17, 19, 0.14);
+  color: #111113;
+}
+
+:root[data-theme="light"] .check-empty {
+  border-color: rgba(17, 17, 19, 0.28);
+  color: rgba(17, 17, 19, 0.5);
+}
+
+:root[data-theme="light"] .day-dot {
+  color: rgba(17, 17, 19, 0.72);
+}
+
+:root[data-theme="light"] .day-dot-today {
+  border-color: #536900;
+  color: #536900;
+}
+
+:root[data-theme="light"] .glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(17, 17, 19, 0.08);
+}
+
+:root[data-theme="light"] .glass-overlay {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(17, 17, 19, 0.1);
+}
+
+/* Remapeo inteligente de utilidades dark-first cuando el tema es claro (respeta .keep-dark sobre fotos/videos) */
+:root[data-theme="light"] :is(.text-white):not(.keep-dark):not(.keep-dark *):not(.bg-black):not(.bg-black *) {
+  color: #111113;
+}
+
+:root[data-theme="light"] :is(.text-white\/95, .text-white\/90, .text-white\/85, .text-white\/80):not(.keep-dark):not(.keep-dark *) {
+  color: rgba(17, 17, 19, 0.88);
+}
+
+:root[data-theme="light"] :is(.text-white\/70, .text-white\/60, .text-white\/50):not(.keep-dark):not(.keep-dark *) {
+  color: rgba(17, 17, 19, 0.62);
+}
+
+:root[data-theme="light"] :is(.text-volt):not(.keep-dark):not(.keep-dark *):not(.avatar-ring) {
+  color: #536900;
+}
+
+:root[data-theme="light"] :is([class*="border-white/"]):not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(17, 17, 19, 0.1);
+}
+
+:root[data-theme="light"] :is(.bg-white\/5):not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(17, 17, 19, 0.045);
+}
+
+:root[data-theme="light"] :is(.bg-white\/10):not(.keep-dark):not(.keep-dark *) {
+  background-color: rgba(17, 17, 19, 0.08);
+}
+
+:root[data-theme="light"] :is(.bg-\[\#0a0a0a\], .bg-\[\#111112\]):not(.keep-dark):not(.keep-dark *) {
+  background-color: #f4f5f7;
+}
+
+:root[data-theme="light"] :is(.bg-\[\#18181a\], .bg-\[\#1c1c1e\]):not(.keep-dark):not(.keep-dark *) {
+  background-color: #ffffff;
+}
+
+:root[data-theme="light"] :is(.bg-\[\#222224\], .bg-\[\#2c2c2e\]):not(.keep-dark):not(.keep-dark *) {
+  background-color: #eef0f4;
 }

@@ -152,7 +152,7 @@ export interface UserProfile {
   bodyweightLbs: number;
   isPro: boolean;
   personalRecords: PersonalRecord[];
-  primaryGoal?: "hypertrophy" | "strength" | "athletic";
+  primaryGoal?: "hypertrophy" | "strength" | "athletic" | "longevity";
   assignedTeam?: string;
   assignedCoach?: string;
 }

@@ -1,7 +1,7 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.evolvy.app',
+  appId: 'tech.novasaas.evolvy',
   appName: 'Evolvy',
   webDir: 'dist',
   backgroundColor: '#0a0a0a',

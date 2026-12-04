@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { UserProfile, PersonalRecord, Unit } from "../types";
 import confetti from "canvas-confetti";
 import { useLanguage } from "../context/LanguageContext";
+import { useTheme, ThemeMode } from "../context/ThemeContext";
 import { auth } from "../firebase";
 import { signOut } from "firebase/auth";
 import { haptic } from "../lib/native";
@@ -13,6 +14,9 @@ interface ProfileViewProps {
   onUpdateProfile: (updated: Partial<UserProfile>) => void;
   onOpenPro: () => void;
   onReplayWelcome?: () => void;
+  onReplayWalkthrough?: () => void;
+  confirmExitEnabled?: boolean;
+  onToggleConfirmExit?: (enabled: boolean) => void;
   onOpenLegal?: (doc: "privacy" | "terms" | "deletion" | "support") => void;
 }
 
@@ -23,9 +27,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   onUpdateProfile,
   onOpenPro,
   onReplayWelcome,
+  onReplayWalkthrough,
+  confirmExitEnabled = true,
+  onToggleConfirmExit,
   onOpenLegal,
 }) => {
   const { language, setLanguage, t } = useLanguage();
+  const { themeMode, setThemeMode } = useTheme();
   const es = language === "es";
 
   const [editingPR, setEditingPR] = useState<boolean>(false);
@@ -242,6 +250,101 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Selector de Tema (Oscuro / Claro / Sistema) */}
+        <div className="flex flex-col gap-2.5 py-2 border-b border-white/5">
+          <div className="flex justify-between items-center">
+            <span className="text-sm font-bold text-white">{es ? "Apariencia / Tema" : "Theme Mode"}</span>
+            <span className="text-[11px] font-semibold text-text-muted">
+              {themeMode === "dark"
+                ? es
+                  ? "Oscuro"
+                  : "Dark"
+                : themeMode === "light"
+                ? es
+                  ? "Claro"
+                  : "Light"
+                : es
+                ? "Sistema"
+                : "System"}
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5 bg-base p-1 rounded-2xl border border-white/10" role="radiogroup" aria-label={es ? "Modo de tema" : "Theme mode"}>
+            {(
+              [
+                { id: "dark" as ThemeMode, icon: "dark_mode", labelEs: "Oscuro", labelEn: "Dark" },
+                { id: "light" as ThemeMode, icon: "light_mode", labelEs: "Claro", labelEn: "Light" },
+                { id: "system" as ThemeMode, icon: "contrast", labelEs: "Sistema", labelEn: "System" },
+              ]
+            ).map((opt) => {
+              const active = themeMode === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => {
+                    haptic.selection();
+                    setThemeMode(opt.id);
+                  }}
+                  className={`flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-bold transition-all active:scale-95 ${
+                    active ? "bg-volt text-black shadow-sm" : "text-text-muted"
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[15px]">{opt.icon}</span>
+                  <span>{es ? opt.labelEs : opt.labelEn}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Confirmar antes de salir (Botón Atrás Android) */}
+        {onToggleConfirmExit && (
+          <div className="flex justify-between items-center gap-3 py-2 border-b border-white/5">
+            <div className="flex flex-col">
+              <span className="text-sm font-bold text-white">
+                {es ? "Confirmar al salir" : "Confirm before exit"}
+              </span>
+              <span className="text-[11px] text-text-muted">
+                {es ? "Evita cerrar la app por error al pulsar Atrás" : "Prevents accidental exit on Back button"}
+              </span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={confirmExitEnabled}
+              onClick={() => {
+                haptic.selection();
+                onToggleConfirmExit(!confirmExitEnabled);
+              }}
+              className={`relative w-12 h-7 rounded-full transition-colors shrink-0 ${
+                confirmExitEnabled ? "bg-volt" : "bg-white/15"
+              }`}
+            >
+              <span
+                className={`block w-5 h-5 rounded-full transition-transform duration-200 ${
+                  confirmExitEnabled ? "translate-x-6 bg-black" : "translate-x-1 bg-white"
+                }`}
+              />
+            </button>
+          </div>
+        )}
+
+        {/* Replay Interactive App Walkthrough */}
+        {onReplayWalkthrough && (
+          <button
+            onClick={() => {
+              haptic.medium();
+              onReplayWalkthrough();
+            }}
+            className="w-full py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider transition-all active:scale-98 border border-white/10 flex items-center justify-center gap-2"
+          >
+            <span className="material-symbols-outlined text-[16px] text-volt">explore</span>
+            <span>{es ? "Guía Interactiva de la App" : "Interactive App Walkthrough"}</span>
+          </button>
+        )}
 
         {/* Replay Welcome Stories */}
         {onReplayWelcome && (

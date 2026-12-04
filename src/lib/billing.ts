@@ -225,6 +225,102 @@ export async function purchasePlan(
   }
 }
 
+export interface LocalizedPricing {
+  annualTotal: string;
+  annualPerMonth: string;
+  monthlyTotal: string;
+  zeroToday: string;
+  isLiveStorePrice: boolean;
+}
+
+export function getDefaultPricing(es: boolean): LocalizedPricing {
+  return es
+    ? {
+        annualTotal: "39,99 €",
+        annualPerMonth: "3,33 €",
+        monthlyTotal: "6,99 €",
+        zeroToday: "0,00 €",
+        isLiveStorePrice: false,
+      }
+    : {
+        annualTotal: "$39.99",
+        annualPerMonth: "$3.33",
+        monthlyTotal: "$6.99",
+        zeroToday: "$0.00",
+        isLiveStorePrice: false,
+      };
+}
+
+/**
+ * Obtiene los precios localizados reales de Google Play / App Store vía RevenueCat.
+ * En web o si aún no cargan las ofertas, devuelve los precios coherentes por idioma.
+ */
+export async function getLocalizedPricing(es: boolean): Promise<LocalizedPricing> {
+  const fallback = getDefaultPricing(es);
+  if (!isNative) return fallback;
+
+  try {
+    if (!isInitialized) {
+      await initBilling();
+    }
+
+    const offerings: PurchasesOfferings = await Purchases.getOfferings();
+    const current = offerings.current;
+    if (!current || current.availablePackages.length === 0) return fallback;
+
+    const annualPkg =
+      current.annual ||
+      current.availablePackages.find(
+        (p) =>
+          p.packageType === "ANNUAL" ||
+          p.identifier.toLowerCase().includes("annual") ||
+          p.identifier.toLowerCase().includes("year")
+      );
+
+    const monthlyPkg =
+      current.monthly ||
+      current.availablePackages.find(
+        (p) =>
+          p.packageType === "MONTHLY" ||
+          p.identifier.toLowerCase().includes("monthly") ||
+          p.identifier.toLowerCase().includes("month")
+      );
+
+    const locale = es ? "es-ES" : "en-US";
+    const currencyCode =
+      annualPkg?.product?.currencyCode ||
+      monthlyPkg?.product?.currencyCode ||
+      (es ? "EUR" : "USD");
+
+    const formatAmount = (amount: number) => {
+      try {
+        return new Intl.NumberFormat(locale, {
+          style: "currency",
+          currency: currencyCode,
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(amount);
+      } catch {
+        return `${amount.toFixed(2)} ${currencyCode}`;
+      }
+    };
+
+    return {
+      annualTotal: annualPkg?.product?.priceString || fallback.annualTotal,
+      annualPerMonth:
+        typeof annualPkg?.product?.price === "number" && annualPkg.product.price > 0
+          ? formatAmount(annualPkg.product.price / 12)
+          : fallback.annualPerMonth,
+      monthlyTotal: monthlyPkg?.product?.priceString || fallback.monthlyTotal,
+      zeroToday: formatAmount(0),
+      isLiveStorePrice: Boolean(annualPkg || monthlyPkg),
+    };
+  } catch (err) {
+    console.warn("[Billing] Usando precios fallback:", err);
+    return fallback;
+  }
+}
+
 export interface RestoreResult {
   success: boolean;
   isPro: boolean;

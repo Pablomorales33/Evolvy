@@ -1,14 +1,14 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "com.evolvy.app"
+    namespace = "tech.novasaas.evolvy"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.evolvy.app"
+        applicationId "tech.novasaas.evolvy"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 4
+        versionName "1.0.3"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,12 +22,12 @@ android {
     }
     signingConfigs {
         release {
-            def ksPath = System.getenv("KEYSTORE_PATH")
+            def ksPath = System.getenv("KEYSTORE_PATH") ?: "C:/Users/PABLO MORALES/Documents/evolvy-release.jks"
             if (ksPath && file(ksPath).exists()) {
                 storeFile file(ksPath)
-                storePassword(System.getenv("KEYSTORE_PASSWORD") ?: "EvolvyPro2026!")
+                storePassword(System.getenv("KEYSTORE_PASSWORD") ?: "Villalon2026!")
                 keyAlias(System.getenv("KEY_ALIAS") ?: "evolvy")
-                keyPassword(System.getenv("KEY_PASSWORD") ?: System.getenv("KEYSTORE_PASSWORD") ?: "EvolvyPro2026!")
+                keyPassword(System.getenv("KEY_PASSWORD") ?: System.getenv("KEYSTORE_PASSWORD") ?: "Villalon2026!")
             }
         }
     }
@@ -35,7 +35,7 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            def ksPath = System.getenv("KEYSTORE_PATH")
+            def ksPath = System.getenv("KEYSTORE_PATH") ?: "C:/Users/PABLO MORALES/Documents/evolvy-release.jks"
             if (ksPath && file(ksPath).exists()) {
                 signingConfig signingConfigs.release
             }

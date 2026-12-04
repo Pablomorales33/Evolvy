@@ -4,6 +4,7 @@ import confetti from "canvas-confetti";
 import { Unit } from "../types";
 import { useLanguage } from "../context/LanguageContext";
 import { haptic } from "../lib/native";
+import { getDefaultPricing } from "../lib/billing";
 
 interface WorkoutSummaryModalProps {
   isOpen: boolean;
@@ -15,6 +16,8 @@ interface WorkoutSummaryModalProps {
   };
   unit: Unit;
   partnerName: string;
+  isPro?: boolean;
+  onOpenPro?: () => void;
 }
 
 export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
@@ -23,9 +26,12 @@ export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
   summary,
   unit,
   partnerName,
+  isPro = false,
+  onOpenPro,
 }) => {
   const { language } = useLanguage();
   const es = language === "es";
+  const pricing = getDefaultPricing(es);
 
   const mins = Math.floor(summary.elapsedSeconds / 60);
   const secs = summary.elapsedSeconds % 60;
@@ -85,7 +91,7 @@ export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-2xl overflow-y-auto">
+      <div className="keep-dark fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-2xl overflow-y-auto">
         {/* Spotlight overhead effect */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-gradient-to-b from-white/10 to-transparent blur-3xl pointer-events-none" />
 
@@ -276,6 +282,42 @@ export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
             </div>
           </div>
 
+          {/* Fitbod-inspired Post-Workout Contextual Pro Trigger (only for Free users) */}
+          {!isPro && onOpenPro && (
+            <div className="w-full mt-5 p-3.5 rounded-2xl bg-gradient-to-r from-[#d7ff00]/12 via-[#14171a] to-[#14171a] border border-[#d7ff00]/35 text-left flex items-center justify-between gap-3">
+              <div className="flex-1 min-w-0">
+                <div className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#d7ff00]">
+                  <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    bolt
+                  </span>
+                  <span>{es ? "ACELERA TU PROGRESO" : "LEVEL UP YOUR GAINS"}</span>
+                </div>
+                <p className="text-xs font-bold text-white mt-0.5 leading-snug">
+                  {es
+                    ? "Desbloquea Coach IA y mapa de recuperación"
+                    : "Unlock 24/7 AI Coach & muscle recovery map"}
+                </p>
+                <p className="text-[10px] text-[#a1a1a6] mt-0.5">
+                  {es
+                    ? `7 días gratis • Luego solo ${pricing.annualPerMonth}/mes`
+                    : `7 days free • Then just ${pricing.annualPerMonth}/mo`}
+                </p>
+              </div>
+              <button
+                id="summary-pro-trial-btn"
+                type="button"
+                onClick={() => {
+                  haptic.success();
+                  onClose();
+                  onOpenPro();
+                }}
+                className="px-3.5 py-2 rounded-xl bg-[#d7ff00] text-black font-['Montserrat'] font-black text-[11px] uppercase tracking-wide shrink-0 hover:brightness-110 active:scale-95 transition-all shadow-[0_0_18px_rgba(215,255,0,0.3)]"
+              >
+                {es ? "Probar Pro" : "Try Pro"}
+              </button>
+            </div>
+          )}
+
           {/* Botón Principal CONTINUE */}
           <button
             id="summary-continue-btn"
@@ -283,7 +325,7 @@ export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
               haptic.medium();
               onClose();
             }}
-            className="btn-volt w-full mt-6 text-base font-black uppercase"
+            className="btn-volt w-full mt-4 text-base font-black uppercase"
           >
             {es ? "CONTINUAR" : "CONTINUE"}
           </button>

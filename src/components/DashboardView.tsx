@@ -140,7 +140,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           haptic.light();
           onNavigateToTab("chat");
         }}
-        className="relative text-left rounded-[22px] overflow-hidden bg-gradient-to-br from-[#2c2c2e] to-[#18181a] border border-white/[0.06]"
+        className="keep-dark relative text-left rounded-[22px] overflow-hidden bg-gradient-to-br from-[#2c2c2e] to-[#18181a] border border-white/[0.06]"
       >
         <div className="flex items-start gap-4 p-5 pb-4">
           <p className="flex-1 text-[17px] font-medium leading-snug text-white/95">
@@ -189,7 +189,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             return (
               <article
                 key={w.id}
-                className={`snap-start shrink-0 w-[calc(100%-1.75rem)] relative aspect-[3/4] max-h-[520px] rounded-[24px] overflow-hidden ${
+                className={`keep-dark snap-start shrink-0 w-[calc(100%-1.75rem)] relative aspect-[3/4] max-h-[520px] rounded-[24px] overflow-hidden ${
                   isToday ? "border-[1.5px] border-volt" : "border border-white/10"
                 }`}
               >

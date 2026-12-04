@@ -48,17 +48,34 @@ function webVibrate(p: number | number[]) {
   }
 }
 
-/** Configura la barra de estado nativa: texto claro sobre fondo negro, edge-to-edge en Android. */
-export async function initNativeShell() {
+/** Configura la barra de estado nativa: respeta tema claro/oscuro y edge-to-edge en Android. */
+export async function syncNativeStatusBar(resolvedTheme: "dark" | "light" = "dark") {
   if (!isNative) return;
   try {
-    await StatusBar.setStyle({ style: Style.Dark });
+    // En Capacitor StatusBar: Style.Dark = texto claro (para fondo oscuro), Style.Light = texto oscuro (para fondo claro)
+    await StatusBar.setStyle({
+      style: resolvedTheme === "light" ? Style.Light : Style.Dark,
+    });
     if (platform === "android") {
       await StatusBar.setOverlaysWebView({ overlay: true });
       await StatusBar.setBackgroundColor({ color: "#00000000" });
     }
   } catch (e) {
-    console.warn("StatusBar init failed", e);
+    console.warn("StatusBar sync failed", e);
+  }
+}
+
+export async function initNativeShell(resolvedTheme: "dark" | "light" = "dark") {
+  await syncNativeStatusBar(resolvedTheme);
+}
+
+/** Cierra la app nativa en Android tras confirmación del usuario. */
+export async function exitNativeApp() {
+  if (!isNative || platform !== "android") return;
+  try {
+    await CapApp.exitApp();
+  } catch (e) {
+    console.warn("exitApp failed", e);
   }
 }
 
