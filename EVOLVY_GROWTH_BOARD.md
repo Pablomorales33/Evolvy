@@ -3,7 +3,7 @@
 > **App activa:** Evolvy (`tech.novasaas.evolvy`)  
 > **Mercado objetivo principal:** Norteamérica (EE.UU. / Canadá — inglés nativo US, precios en `$`)  
 > **Norte estratégico:** Ser la app #1 de entrenamiento de fuerza e hipertrofia por calidad premium, cero fricción en el gimnasio y crecimiento sostenido de suscriptores Pro.  
-> **Última actualización:** 4 de diciembre de 2026
+> **Última actualización:** 5 de diciembre de 2026
 
 ---
 
@@ -11,7 +11,7 @@
 
 | Área | Estado Actual | Siguiente Hito | Fecha Objetivo |
 | :--- | :--- | :--- | :--- |
-| **Google Play (Release)** | `v1.0.3` (`versionCode 4`) **APROBADA y publicada** en *Prueba cerrada - Alpha* (**Día 11/14**, 12 dispositivos activos, 0 tareas de políticas) • Mejoras `v1.0.4` listas en repo | Solicitar **Acceso a Producción** con `RESPUESTAS_ACCESO_PRODUCCION.md` | ~7 dic 2026 (3 días) |
+| **Google Play (Release)** | `v1.0.3` (`versionCode 4`) **APROBADA y publicada** en *Prueba cerrada - Alpha* (**Día 12/14**, 12 dispositivos activos, 0 tareas de políticas) • Mejoras `v1.0.4` listas en commit `97b14ad` | Solicitar **Acceso a Producción** con `RESPUESTAS_ACCESO_PRODUCCION.md` | ~7 dic 2026 (**2 días**) |
 | **Monetización (RevenueCat)** | Conectado y validado (`pro` entitlement) + **Cuota de servicio 15% ACTIVA** en Google Play (`Novasaas.tech`) + Tester de licencia guardado | Validar 1 compra real con tester de licencia desde el móvil en `v1.0.3` | Al tener el móvil |
 | **ASO (US English)** | **6 posters US premium (00–05) regenerados estilo Ladder/Hevy** y verificados visualmente (`play_store_assets/posters/`) | Subir los nuevos posters EN + título `Evolvy: Gym & Strength Tracker` en Google Play Console | Al abrir Producción (~7 dic) |
 | **UX / Diseño Premium** | Walkthrough 5 pasos + Tema Oscuro/Claro/Sistema + Confirmación Atrás Android | Primera auditoría **Mobbin** de Onboarding (`WelcomeStoriesView`) y Paywall (`ProModal`) | Fase 3 |
@@ -36,7 +36,7 @@
 
 | Prioridad | Área / Agente | Iniciativa | Impacto Esperado | Esfuerzo | Estado |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| **P0** | CRO / QA | Probar compra real con tester de licencia y confirmar evento en RevenueCat | Crítico | S | Pendiente revisión `v1.0.3` |
+| **P0** | CRO / QA | Probar compra real con tester de licencia en el móvil y confirmar evento en RevenueCat + hacer `git push` del commit `97b14ad` | Crítico | S | Recordar mañana (5 dic) |
 | **P0** | Release | Enviar solicitud de Acceso a Producción el Día 14 (~7 dic) | Crítico | S | Programado (~7 dic) |
 | **P0** | CRO / UX | Corregir 2 bugs en `ProModal.tsx` / `WelcomeStoriesView.tsx`: timeline de 7 días visible en Plan Mensual e inconsistencia `$` vs `€` | Crítico | S | Completado (2 dic) |
 | **P1** | UX (Mobbin) + CRO | Aplicar mejoras de Auditoría #1 (estilo Ladder/Hevy/Fitbod): paywall compacto con `3,33 €/mes` protagonista, dividir Stage 4 (4A Reveal → 4B Trial) y añadir trigger Pro post-PR en `WorkoutSummaryModal.tsx` | Alto | M | Completado (2 dic) |
@@ -47,6 +47,11 @@
 ---
 
 ## 🗂️ Registro de Ciclos (Daily Briefs & Auditorías Semanales)
+
+### 2026-12-05 — Daily Brief #3 (Día 12/14 — Foco US English)
+- **Hito:** Faltan solo **2 días** para solicitar Acceso a Producción (~lunes 7 dic). Recordatorios clave de hoy: hacer `git push` del commit `97b14ad`, probar 1 compra real con tester de licencia en el móvil y subir los 6 nuevos posters US en Play Console.
+- **Marketing (US English):** Pieza #3 lista — ángulo *VS Ladder ($180/yr) & Fitbod ($95/yr)* en inglés nativo US (`$3.33/mo`, 7-day free trial).
+- **Micro-mejora propuesta:** Activar `minifyEnabled true` (R8) en `build.gradle` cuando preparemos `v1.0.4` (`versionCode 5`) para resolver el aviso DEX de Play Console y reducir el tamaño del `.aab`.
 
 ### 2026-12-04 — Daily Brief #2 (Día 11/14)
 - **Hito:** Faltan solo **3 días** para solicitar Acceso a Producción (~7 dic). Prioridad #1 hoy: confirmar si `v1.0.3` ya fue aprobada en Prueba cerrada y validar 1 suscripción real de prueba en **RevenueCat**.
