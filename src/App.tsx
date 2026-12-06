@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { TopAppBar } from "./components/TopAppBar";
 import { BottomNavBar, TabId } from "./components/BottomNavBar";
 import { haptic, onAndroidBackButton, exitNativeApp } from "./lib/native";
-import { identifyUser, purchasePlan, restorePurchases } from "./lib/billing";
+import { initBilling, identifyUser, purchasePlan, restorePurchases } from "./lib/billing";
 import { DashboardView } from "./components/DashboardView";
 import { WorkoutsView } from "./components/WorkoutsView";
 import { RoutinesView } from "./components/RoutinesView";
@@ -247,6 +247,11 @@ export default function App() {
     });
     return unbind;
   }, [isExitModalOpen, showWalkthrough, isProModalOpen, activeLegalDoc, isSummaryModalOpen, screen, confirmExitEnabled]);
+
+  // Initialize RevenueCat SDK immediately on native launch (supports anonymous purchases)
+  useEffect(() => {
+    initBilling();
+  }, []);
 
   // Observe Firebase Auth state
   useEffect(() => {
@@ -509,12 +514,8 @@ export default function App() {
   };
 
   const handleUpgradeToPro = async (planType: "annual" | "monthly" = "annual") => {
-    if (!currentUser) {
-      setIsProModalOpen(false);
-      return;
-    }
     try {
-      const res = await purchasePlan(planType, currentUser.uid);
+      const res = await purchasePlan(planType, currentUser?.uid);
       if (res.mode === "google_play" || res.mode === "apple_store") {
         if (res.success && res.isPro) {
           setUserProfile((prev) => ({ ...prev, isPro: true }));
@@ -522,16 +523,18 @@ export default function App() {
         } else if (res.error) {
           alert(res.error);
         }
+      } else if (res.error) {
+        alert(res.error);
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error("Error in subscription flow:", err);
+      alert(err?.message || "Could not start subscription flow.");
     }
   };
 
   const handleRestorePurchases = async () => {
-    if (!currentUser) return;
     try {
-      const res = await restorePurchases(currentUser.uid);
+      const res = await restorePurchases(currentUser?.uid);
       if (res.isPro) {
         setUserProfile((prev) => ({ ...prev, isPro: true }));
         setIsProModalOpen(false);

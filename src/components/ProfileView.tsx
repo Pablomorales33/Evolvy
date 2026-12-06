@@ -86,9 +86,16 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <div className="flex items-center gap-2">
           <h2 className="text-display text-2xl text-white">{userProfile.name || "Athlete"}</h2>
           {userProfile.isPro && (
-            <span className="px-2 py-0.5 rounded-full bg-volt text-black text-[10px] font-black uppercase">
+            <button
+              type="button"
+              onClick={() => {
+                haptic.selection();
+                onOpenPro();
+              }}
+              className="px-2.5 py-0.5 rounded-full bg-volt text-black text-[10px] font-black uppercase active:scale-95 transition-transform cursor-pointer"
+            >
               PRO
-            </span>
+            </button>
           )}
         </div>
         <p className="text-xs text-text-muted mt-1">Team Elevate • Athlete Since 2026</p>
@@ -140,7 +147,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       <section className="card p-5 border border-white/10 flex flex-col gap-3">
         <div className="flex justify-between items-baseline">
           <span className="text-eyebrow text-text-muted">{es ? "PROGRESO MENSUAL" : "MONTHLY PROGRESS"}</span>
-          <span className="text-xs text-volt font-bold">{es ? "Octubre 2026" : "October 2026"}</span>
+          <span className="text-xs text-volt font-bold capitalize">
+            {new Date().toLocaleDateString(es ? "es-ES" : "en-US", { month: "long", year: "numeric" })}
+          </span>
         </div>
 
         {/* Cuadrícula de días */}

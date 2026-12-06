@@ -3,7 +3,7 @@
 > **App activa:** Evolvy (`tech.novasaas.evolvy`)  
 > **Mercado objetivo principal:** Norteamérica (EE.UU. / Canadá — inglés nativo US, precios en `$`)  
 > **Norte estratégico:** Ser la app #1 de entrenamiento de fuerza e hipertrofia por calidad premium, cero fricción en el gimnasio y crecimiento sostenido de suscriptores Pro.  
-> **Última actualización:** 5 de diciembre de 2026
+> **Última actualización:** 6 de diciembre de 2026
 
 ---
 
@@ -11,11 +11,11 @@
 
 | Área | Estado Actual | Siguiente Hito | Fecha Objetivo |
 | :--- | :--- | :--- | :--- |
-| **Google Play (Release)** | `v1.0.3` (`versionCode 4`) **APROBADA y publicada** en *Prueba cerrada - Alpha* (**Día 12/14**, 12 dispositivos activos, 0 tareas de políticas) • Mejoras `v1.0.4` listas en commit `97b14ad` | Solicitar **Acceso a Producción** con `RESPUESTAS_ACCESO_PRODUCCION.md` | ~7 dic 2026 (**2 días**) |
-| **Monetización (RevenueCat)** | Conectado y validado (`pro` entitlement) + **Cuota de servicio 15% ACTIVA** en Google Play (`Novasaas.tech`) + Tester de licencia guardado | Validar 1 compra real con tester de licencia desde el móvil en `v1.0.3` | Al tener el móvil |
+| **Google Play (Release)** | `v1.0.4` (`versionCode 5`) **APROBADA y verificada en móvil real** en *Prueba cerrada - Alpha* (**Día 13/14**, 0 tareas de políticas) | Solicitar **Acceso a Producción** con `RESPUESTAS_ACCESO_PRODUCCION.md` | **MAÑANA — 7 dic 2026** |
+| **Monetización (RevenueCat)** | **100% VERIFICADO en móvil real (`v1.0.4`)** + Compras anónimas/logueadas OK + **Cuota 15% ACTIVA** en `Novasaas.tech` | Monitorear primeros trials reales al abrir Producción | ~7 dic 2026 |
 | **ASO (US English)** | **6 posters US premium (00–05) regenerados estilo Ladder/Hevy** y verificados visualmente (`play_store_assets/posters/`) | Subir los nuevos posters EN + título `Evolvy: Gym & Strength Tracker` en Google Play Console | Al abrir Producción (~7 dic) |
 | **UX / Diseño Premium** | Walkthrough 5 pasos + Tema Oscuro/Claro/Sistema + Confirmación Atrás Android | Primera auditoría **Mobbin** de Onboarding (`WelcomeStoriesView`) y Paywall (`ProModal`) | Fase 3 |
-| **Marketing (Content Engine)** | Plan de 15 días y matriz de 4 arquetipos listos (`PLAN_MARKETING_15_DIAS.md`) | Lanzar primeros lotes de guiones cortos (Reels/TikTok/Shorts) | Semana 2 |
+| **Marketing (Content Engine)** | **10 Reels US (`01`–`10`) 100% listos** con voz ElevenLabs (Liam/Adam), subtítulos sincronizados y música `-10 dB` (`marketing/output/`) | Completar Reels `11`–`20` y comenzar publicación diaria en TikTok/Reels/Shorts | 7 dic 2026 |
 | **QA & Estabilidad** | `npm run lint` (`tsc --noEmit`) = 0 errores, 0 crashes reportados por 15 testers | Conectar Chrome remoto para QA visual automático en `localhost:3000` | Inmediato |
 
 ---
@@ -36,17 +36,22 @@
 
 | Prioridad | Área / Agente | Iniciativa | Impacto Esperado | Esfuerzo | Estado |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| **P0** | CRO / QA | Probar compra real con tester de licencia en el móvil y confirmar evento en RevenueCat + hacer `git push` del commit `97b14ad` | Crítico | S | Recordar mañana (5 dic) |
+| **P0** | CRO / QA | Probar compra real con tester de licencia en el móvil y confirmar evento en RevenueCat + hacer `git push` del commit `97b14ad` | Crítico | S | **Completado (5 dic — v1.0.4 verificada en móvil)** |
 | **P0** | Release | Enviar solicitud de Acceso a Producción el Día 14 (~7 dic) | Crítico | S | Programado (~7 dic) |
 | **P0** | CRO / UX | Corregir 2 bugs en `ProModal.tsx` / `WelcomeStoriesView.tsx`: timeline de 7 días visible en Plan Mensual e inconsistencia `$` vs `€` | Crítico | S | Completado (2 dic) |
 | **P1** | UX (Mobbin) + CRO | Aplicar mejoras de Auditoría #1 (estilo Ladder/Hevy/Fitbod): paywall compacto con `3,33 €/mes` protagonista, dividir Stage 4 (4A Reveal → 4B Trial) y añadir trigger Pro post-PR en `WorkoutSummaryModal.tsx` | Alto | M | Completado (2 dic) |
 | **P1** | Competencia | Benchmark directo de nicho: Hevy ($24/año), Strong ($30/año), Fitbod ($80–96/año) y Ladder ($180/año) con pantallas Mobbin | Alto | S | Completado (2 dic) |
-| **P1** | Marketing | Generar primer lote de 7 guiones cortos (4 arquetipos) + B-Roll de Evolvy | Alto | S | Pendiente 1.ª ronda |
+| **P1** | Marketing | Generar lote de 20 Reels US con ElevenLabs (Liam/Adam) + B-Roll + música `-10 dB` | Alto | S | En curso (10/20 listos: `01`–`10`) |
 | **P2** | ASO | Regenerar los 6 posters de Google Play (`00`–`05`) en **inglés US premium estilo Ladder/Hevy** con contraste limpio y títulos alineados | Alto | S | Completado (4 dic) |
 
 ---
 
 ## 🗂️ Registro de Ciclos (Daily Briefs & Auditorías Semanales)
+
+### 2026-12-06 — Daily Brief #4 (Día 13/14 — ¡24h para Producción!)
+- **Hito:** ¡Mañana lunes **7 de diciembre** es el **Día 14**! Checklist previo de hoy: subir los **6 nuevos posters US** en Google Play Console (`Fichas de Play Store → Editar ficha predeterminada`), confirmar el título limpio `Evolvy: Gym & Strength Tracker` y hacer `git commit + push` de los últimos fixes de `v1.0.4` (`versionCode 5`).
+- **Marketing (US English):** Pieza #4 lista — ángulo *Pain / Notes App vs. Progressive Overload* en inglés US (`$3.33/mo`, 7-day free trial).
+- **Micro-mejora propuesta:** Actualizar `RESPUESTAS_ACCESO_PRODUCCION.md` (preguntas 8 y 9) para mencionar también la `v1.0.4` (`code 5`) y las mejoras verificadas en dispositivo real antes de enviarla mañana.
 
 ### 2026-12-05 — Daily Brief #3 (Día 12/14 — Foco US English)
 - **Hito:** Faltan solo **2 días** para solicitar Acceso a Producción (~lunes 7 dic). Recordatorios clave de hoy: hacer `git push` del commit `97b14ad`, probar 1 compra real con tester de licencia en el móvil y subir los 6 nuevos posters US en Play Console.

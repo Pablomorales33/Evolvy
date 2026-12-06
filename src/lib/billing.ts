@@ -73,7 +73,7 @@ export interface PurchaseResult {
  */
 export async function purchasePlan(
   planType: "annual" | "monthly",
-  userId: string
+  userId?: string
 ): Promise<PurchaseResult> {
   // -------------------------------------------------------------
   // RUTA 1: MÓVIL NATIVO -> GOOGLE PLAY BILLING / GOOGLE PAY
