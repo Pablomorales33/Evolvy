@@ -41,11 +41,13 @@
 
 ## 🎯 Plan Exacto para Mañana — Lunes 7 de diciembre de 2026 (Día 14/14)
 
-- [ ] **1. Solicitar Acceso a Producción en Google Play Console (PRIORIDAD #1)**:
-  - Revisar/actualizar brevemente `RESPUESTAS_ACCESO_PRODUCCION.md` (preguntas 8 y 9) para incluir la mención a `v1.0.4` (`versionCode 5`) verificada en móvil real.
-  - Enviar el formulario de **Solicitar acceso a producción**.
-  - Subir los **6 posters US** (`play_store_assets/posters/`) y confirmar el título `Evolvy: Gym & Strength Tracker` en la ficha de Play Store.
-- [ ] **2. Completar el lote de Reels US (`11` al `20`)**:
-  - Generar las 10 voces restantes en ElevenLabs (manteniendo el mismo flow `jloeW1chwdj5ZBL17AnM` y alternando **Liam** en `tiktok_us_1`/`reels_us_1` y **Adam** en `tiktok_us_2`/`shorts_us_1`).
-  - Renderizar `11` al `20` con `render_reel_pro.py` (ya configurado con música a `-10 dB` y subtítulos sincronizados).
-- [ ] **3. Comenzar a publicar los primeros Reels US** (`01` al `10`) usando los captions y hashtags de `marketing/scripts_batch_us_01.csv`.
+- [x] **1. Solicitar Acceso a Producción en Google Play Console (PRIORIDAD #1)** *(Enviada el 7 de diciembre de 2026 — en revisión por Google Play)*:
+  - Actualizado `RESPUESTAS_ACCESO_PRODUCCION.md` con `v1.0.4` (`versionCode 5`) y enviado el formulario completo.
+  - Pendiente rápido: subir los **6 posters US** (`play_store_assets/posters/`) y confirmar el título `Evolvy: Gym & Strength Tracker` en la ficha de Play Store.
+- [x] **2. Completar el lote de Reels US (`11` al `20`) + Portadas Premium + Música Electrónica** *(Completado el 8 de diciembre de 2026)*:
+  - Descargados **+15 clips HD/2K nuevos** de Pixabay (**30 clips** en `marketing/broll_gym/`).
+  - Generadas **3 pistas electrónicas originales 100% libres de derechos** (`01_cyber_house_126bpm.mp3`, `02_melodic_techno_128bpm.mp3`, `03_future_drive_124bpm.mp3`) rotando automáticamente a `-10 dB`.
+  - Completados **20/20 Reels US** (`01`–`20`, voces **Liam** y **Adam** en flow `jloeW1chwdj5ZBL17AnM`; saldo restante ~5,380/10,000 créditos) + **20/20 portadas premium `1080×1920`** en `marketing/covers/`.
+- [x] **3. Cuentas oficiales `@evolvy.fit` creadas y primeros 10 Reels en marcha** *(7–8 de diciembre de 2026)*:
+  - **Instagram `@evolvy.fit`:** cuenta Creador configurada + carrusel 4:5 (`play_store_assets/ig_carousel/`) + Reel #01 publicado.
+  - **TikTok `@evolvy.fit`:** cuenta creada + **10 vídeos (`01`–`10`) publicados/programados** en piloto automático a hora pico US (`18:00` Madrid).

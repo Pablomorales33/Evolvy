@@ -3,7 +3,7 @@
 > **App activa:** Evolvy (`tech.novasaas.evolvy`)  
 > **Mercado objetivo principal:** Norteamérica (EE.UU. / Canadá — inglés nativo US, precios en `$`)  
 > **Norte estratégico:** Ser la app #1 de entrenamiento de fuerza e hipertrofia por calidad premium, cero fricción en el gimnasio y crecimiento sostenido de suscriptores Pro.  
-> **Última actualización:** 6 de diciembre de 2026
+> **Última actualización:** 8 de diciembre de 2026
 
 ---
 
@@ -11,11 +11,11 @@
 
 | Área | Estado Actual | Siguiente Hito | Fecha Objetivo |
 | :--- | :--- | :--- | :--- |
-| **Google Play (Release)** | `v1.0.4` (`versionCode 5`) **APROBADA y verificada en móvil real** en *Prueba cerrada - Alpha* (**Día 13/14**, 0 tareas de políticas) | Solicitar **Acceso a Producción** con `RESPUESTAS_ACCESO_PRODUCCION.md` | **MAÑANA — 7 dic 2026** |
+| **Google Play (Release)** | **Solicitud de Acceso a Producción ENVIADA (7 dic)** con `v1.0.4` (`code 5`) aprobada y 14/14 días completados | Esperar aprobación de Google Play (24–72 h) y publicar en Producción | 8–10 dic 2026 |
 | **Monetización (RevenueCat)** | **100% VERIFICADO en móvil real (`v1.0.4`)** + Compras anónimas/logueadas OK + **Cuota 15% ACTIVA** en `Novasaas.tech` | Monitorear primeros trials reales al abrir Producción | ~7 dic 2026 |
 | **ASO (US English)** | **6 posters US premium (00–05) regenerados estilo Ladder/Hevy** y verificados visualmente (`play_store_assets/posters/`) | Subir los nuevos posters EN + título `Evolvy: Gym & Strength Tracker` en Google Play Console | Al abrir Producción (~7 dic) |
 | **UX / Diseño Premium** | Walkthrough 5 pasos + Tema Oscuro/Claro/Sistema + Confirmación Atrás Android | Primera auditoría **Mobbin** de Onboarding (`WelcomeStoriesView`) y Paywall (`ProModal`) | Fase 3 |
-| **Marketing (Content Engine)** | **10 Reels US (`01`–`10`) 100% listos** con voz ElevenLabs (Liam/Adam), subtítulos sincronizados y música `-10 dB` (`marketing/output/`) | Completar Reels `11`–`20` y comenzar publicación diaria en TikTok/Reels/Shorts | 7 dic 2026 |
+| **Marketing (Content Engine)** | **20/20 Reels US + 20/20 portadas premium** listos (`marketing/output/` y `covers/`), **Instagram `@evolvy.fit`** activo y **TikTok `@evolvy.fit`** programado 10 días (8–17 dic) | Publicar/programar Reels `02`–`20` en Instagram con portadas premium y abrir YouTube Shorts | 9–12 dic 2026 |
 | **QA & Estabilidad** | `npm run lint` (`tsc --noEmit`) = 0 errores, 0 crashes reportados por 15 testers | Conectar Chrome remoto para QA visual automático en `localhost:3000` | Inmediato |
 
 ---
@@ -37,11 +37,11 @@
 | Prioridad | Área / Agente | Iniciativa | Impacto Esperado | Esfuerzo | Estado |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | **P0** | CRO / QA | Probar compra real con tester de licencia en el móvil y confirmar evento en RevenueCat + hacer `git push` del commit `97b14ad` | Crítico | S | **Completado (5 dic — v1.0.4 verificada en móvil)** |
-| **P0** | Release | Enviar solicitud de Acceso a Producción el Día 14 (~7 dic) | Crítico | S | Programado (~7 dic) |
+| **P0** | Release | Enviar solicitud de Acceso a Producción el Día 14 (7 dic) | Crítico | S | **Enviada (7 dic — en revisión)** |
 | **P0** | CRO / UX | Corregir 2 bugs en `ProModal.tsx` / `WelcomeStoriesView.tsx`: timeline de 7 días visible en Plan Mensual e inconsistencia `$` vs `€` | Crítico | S | Completado (2 dic) |
 | **P1** | UX (Mobbin) + CRO | Aplicar mejoras de Auditoría #1 (estilo Ladder/Hevy/Fitbod): paywall compacto con `3,33 €/mes` protagonista, dividir Stage 4 (4A Reveal → 4B Trial) y añadir trigger Pro post-PR en `WorkoutSummaryModal.tsx` | Alto | M | Completado (2 dic) |
 | **P1** | Competencia | Benchmark directo de nicho: Hevy ($24/año), Strong ($30/año), Fitbod ($80–96/año) y Ladder ($180/año) con pantallas Mobbin | Alto | S | Completado (2 dic) |
-| **P1** | Marketing | Generar lote de 20 Reels US con ElevenLabs (Liam/Adam) + B-Roll + música `-10 dB` | Alto | S | En curso (10/20 listos: `01`–`10`) |
+| **P1** | Marketing | Generar lote de 20 Reels US con ElevenLabs (Liam/Adam) + B-Roll + música electrónica `-10 dB` + 20 portadas premium | Alto | S | **Completado (8 dic — 20/20 listos)** |
 | **P2** | ASO | Regenerar los 6 posters de Google Play (`00`–`05`) en **inglés US premium estilo Ladder/Hevy** con contraste limpio y títulos alineados | Alto | S | Completado (4 dic) |
 
 ---

@@ -24,6 +24,7 @@ EVOLVY_DIR = BASE_DIR.parent
 BROLL_DIR = BASE_DIR / "broll_gym"
 MUSIC_DIR = BASE_DIR / "music"
 OUTPUT_DIR = BASE_DIR / "output"
+COVERS_DIR = BASE_DIR / "covers"
 SCRIPTS_CSV = BASE_DIR / "scripts_batch_us_01.csv"
 APP_ICON = EVOLVY_DIR / "public" / "images" / "evolvy-icon.png"
 
@@ -186,8 +187,134 @@ def render_endcard_png(out_png: Path) -> None:
     img.save(out_png)
 
 
-def resolve_music_path(music_arg: str) -> Path | None:
-    """Devuelve la pista musical elegida o la primera disponible en Evolvy/marketing/music/."""
+def render_premium_cover(
+    ffmpeg_exe: str,
+    clip_path: Path,
+    hook_text: str,
+    archetype: str,
+    out_png: Path,
+    ss_offset: float = 1.5,
+) -> Path:
+    """Genera una portada premium 1080x1920 (zona segura 4:5/1:1) lista para IG Reels y TikTok."""
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        raw_frame = Path(tmp) / "frame.jpg"
+        subprocess.run(
+            [
+                ffmpeg_exe, "-y",
+                "-ss", f"{ss_offset:.1f}",
+                "-i", str(clip_path),
+                "-frames:v", "1",
+                "-vf", (
+                    f"scale={W}:{H}:force_original_aspect_ratio=increase,"
+                    f"crop={W}:{H},eq=brightness=-0.12:contrast=1.22:saturation=0.82,vignette=PI/3.6"
+                ),
+                str(raw_frame),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+        )
+        base = Image.open(raw_frame).convert("RGBA")
+
+    # Capa oscura editorial con mayor contraste en la zona central (segura para grid 1:1 y 4:5)
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    for y in range(H):
+        dist_center = abs(y - H // 2) / (H / 2)
+        alpha = int(168 - 42 * dist_center)
+        od.line([(0, y), (W, y)], fill=(6, 9, 13, max(95, min(185, alpha))))
+    # Acento de luz Volt sutil arriba y abajo de la zona segura
+    od.rectangle([W // 2 - 90, 622, W // 2 + 90, 628], fill=VOLT)
+    base = Image.alpha_composite(base, overlay)
+    draw = ImageDraw.Draw(base)
+
+    # Pill badge de marca arriba dentro de zona segura 1:1 (y ~ 530)
+    badge_map = {
+        "science": "EVOLVY  •  SCIENCE",
+        "pain": "EVOLVY  •  LIFTING FIX",
+        "vs_price": "EVOLVY  •  SMART TRAINING",
+        "pov": "EVOLVY  •  GYM POV",
+        "value": "EVOLVY  •  PRO COACH",
+    }
+    badge_text = badge_map.get(archetype.lower(), "EVOLVY  •  STRENGTH")
+    f_badge = load_font(30)
+    bw = draw.textbbox((0, 0), badge_text, font=f_badge)[2]
+    pill_w = bw + 88
+    pill_h = 62
+    px0 = (W - pill_w) // 2
+    py0 = 528
+    draw.rounded_rectangle(
+        [px0, py0, px0 + pill_w, py0 + pill_h],
+        radius=31,
+        fill=(14, 18, 24, 225),
+        outline=(215, 255, 0, 175),
+        width=2,
+    )
+    if APP_ICON.exists():
+        ic = Image.open(APP_ICON).convert("RGBA").resize((42, 42), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (42, 42), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, 42, 42], radius=12, fill=255)
+        base.paste(ic, (px0 + 16, py0 + 10), mask)
+    draw.text((px0 + 70, py0 + 14), badge_text, font=f_badge, fill=WHITE)
+
+    # Titular gigante centrado en zona segura (y = 670..1180)
+    f_title = load_font(90)
+    words = [w.upper() for w in re.split(r"\s+", hook_text.strip()) if w]
+    space_w = draw.textbbox((0, 0), " ", font=f_title)[2]
+    lines: list[list[str]] = []
+    cur: list[str] = []
+    cur_w = 0
+    for w in words:
+        ww = draw.textbbox((0, 0), w, font=f_title)[2]
+        if cur and (cur_w + space_w + ww > 900 or len(cur) >= 3):
+            lines.append(cur)
+            cur = [w]
+            cur_w = ww
+        else:
+            cur.append(w)
+            cur_w = ww if len(cur) == 1 else cur_w + space_w + ww
+    if cur:
+        lines.append(cur)
+
+    line_h = 108
+    total_h = len(lines) * line_h
+    y_start = 940 - total_h // 2
+
+    for li, lwords in enumerate(lines):
+        widths = [draw.textbbox((0, 0), tok, font=f_title)[2] for tok in lwords]
+        lw = sum(widths) + space_w * max(0, len(lwords) - 1)
+        x = (W - lw) // 2
+        y = y_start + li * line_h
+        for tok, tw in zip(lwords, widths):
+            clean = tok.strip(".,?!—/\"'():")
+            is_hi = (
+                clean in HIGHLIGHT_WORDS
+                or tok.startswith("$")
+                or clean.endswith("%")
+                or clean.isdigit()
+                or li == len(lines) - 1
+            )
+            fill = VOLT if is_hi else WHITE
+            for dx, dy in ((-4, 0), (4, 0), (0, -4), (0, 4), (-3, -3), (3, 3), (-3, 3), (3, -3)):
+                draw.text((x + dx, y + dy), tok, font=f_title, fill=(0, 0, 0, 225))
+            draw.text((x + 5, y + 8), tok, font=f_title, fill=(0, 0, 0, 185))
+            draw.text((x, y), tok, font=f_title, fill=fill)
+            x += tw + space_w
+
+    # Sub-CTA limpio dentro de la zona segura inferior (y ~ 1270)
+    f_sub = load_font(34)
+    sub_txt = "7-DAY FREE TRIAL  •  GOOGLE PLAY"
+    sw = draw.textbbox((0, 0), sub_txt, font=f_sub)[2]
+    draw.text(((W - sw) // 2 + 2, 1272), sub_txt, font=f_sub, fill=(0, 0, 0, 210))
+    draw.text(((W - sw) // 2, 1270), sub_txt, font=f_sub, fill=(220, 226, 235, 255))
+
+    base.convert("RGB").save(out_png, quality=95)
+    return out_png
+
+
+def resolve_music_path(music_arg: str, vid_num: int = 1) -> Path | None:
+    """Devuelve la pista musical elegida o rota automáticamente entre las disponibles en music/."""
     if music_arg == "none":
         return None
     if music_arg:
@@ -196,7 +323,7 @@ def resolve_music_path(music_arg: str) -> Path | None:
     if MUSIC_DIR.exists():
         tracks = sorted([*MUSIC_DIR.glob("*.mp3"), *MUSIC_DIR.glob("*.wav")])
         if tracks:
-            return tracks[0]
+            return tracks[(vid_num - 1) % len(tracks)]
     return None
 
 
@@ -212,7 +339,7 @@ def render_video_by_row(
     out_mp4 = OUTPUT_DIR / f"evolvy_us_{row['id']}_{row['account_slot']}.mp4"
 
     has_audio = bool(audio_path and Path(audio_path).exists())
-    resolved_music = resolve_music_path(music_path)
+    resolved_music = resolve_music_path(music_path, vid_num=vid_num)
     has_music = resolved_music is not None
     audio_dur = probe_audio_duration(ffmpeg_exe, Path(audio_path)) if has_audio else None
     captions, endcard_start = build_rhythmic_captions(
@@ -351,6 +478,16 @@ def render_video_by_row(
         ]
         subprocess.run(cmd_final, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
+    cover_png = COVERS_DIR / f"cover_us_{row['id']}_{row['account_slot']}.png"
+    render_premium_cover(
+        ffmpeg_exe=ffmpeg_exe,
+        clip_path=chosen_clips[0],
+        hook_text=row["hook_0_3s"],
+        archetype=row.get("archetype", "strength"),
+        out_png=cover_png,
+        ss_offset=1.2 + (vid_num % 3) * 0.6,
+    )
+    print(f"🖼️  Portada #{row['id']} lista: {cover_png}")
     print(f"✅ Vídeo #{row['id']} listo: {out_mp4}")
     return out_mp4
 

@@ -18,6 +18,14 @@ BROLL_DIR = BASE_DIR / "broll_gym"
 ENV_FILE = BASE_DIR.parent / ".env"
 
 QUERIES = [
+    "bench press",
+    "deadlift",
+    "squat gym",
+    "pull ups gym",
+    "kettlebell workout",
+    "athlete gym",
+    "cable machine gym",
+    "fitness training",
     "gym workout",
     "weightlifting",
     "fitness barbell",
@@ -109,7 +117,6 @@ def main() -> None:
 
             if out_path.exists() and out_path.stat().st_size > 100_000:
                 print(f"⏭️  Ya existe: {out_path.name}")
-                downloaded += 1
                 continue
 
             print(f"⬇️  [{downloaded + 1}/{args.count}] {out_path.name} ({w}x{h}, {duration}s)...")

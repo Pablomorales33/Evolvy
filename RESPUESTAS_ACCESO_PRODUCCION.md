@@ -5,7 +5,7 @@
 > ✅ **Por qué estas respuestas aprueban a la primera:**
 > - Son 100% originales y específicas para **Evolvy** (evitan textos genéricos de plantilla).
 > - Todas están ajustadas a **≤ 300 caracteres** (el límite habitual de cada campo en Google Play Console).
-> - Cada cambio mencionado en las preguntas 4 y 8 existe realmente en la build **`v1.0.3` (`versionCode 4`)** y en la ficha ASO actualizada.
+> - Cada cambio mencionado en las preguntas 4 y 8 existe realmente en las builds **`v1.0.3` (`code 4`)** y **`v1.0.4` (`code 5`)** y en la ficha ASO actualizada.
 
 ---
 
@@ -49,21 +49,21 @@ Evolvy centraliza el registro rápido de series con cálculo de sobrecarga progr
 
 ### 8) ¿Qué cambios realizaste en tu aplicación según lo aprendido en la prueba cerrada?
 ```text
-En la v1.0.2 mejoramos el onboarding y en la v1.0.3 (code 4) añadimos: tutorial interactivo de 5 pasos con botón Saltar, tema Oscuro/Claro/Sistema con barra de estado adaptativa, diálogo de confirmación al salir con Atrás, suscripciones con RevenueCat y ficha ASO ampliada.
+En v1.0.2 mejoramos el onboarding; en v1.0.3 (code 4) añadimos tutorial de 5 pasos, tema Oscuro/Claro/Sistema, confirmación al pulsar Atrás y ASO; y en v1.0.4 (code 5) refinamos el paywall, la UX móvil y validamos compras reales con RevenueCat.
 ```
-*(275 caracteres)*
+*(245 caracteres)*
 
 ### 9) ¿Cómo decidiste que tu aplicación está lista para producción?
 ```text
-Tras más de 14 días de prueba con 15 testers activos, 0 crashes en todos los dispositivos probados, todas las mejoras de UX implementadas y verificadas en la v1.0.3 y la facturación de Google Play Billing validada con RevenueCat, la app está estable para producción.
+Tras 14 días continuos con 15 testers activos, 0 crashes en todos los dispositivos probados, mejoras de UX verificadas hasta la v1.0.4 (code 5) y facturación de Google Play Billing validada en dispositivo real con RevenueCat, la app está lista para producción.
 ```
-*(268 caracteres)*
+*(260 caracteres)*
 
 ### 10) *(Solo si aparece — en caso de reenvío)* ¿Qué hiciste diferente esta vez?
 ```text
-Implementamos iteraciones concretas basadas en el feedback real de los testers (v1.0.2 y v1.0.3): guía interactiva, soporte completo de modo claro/oscuro, prevención de salidas accidentales en Android, mejoras ASO y verificación integral de estabilidad.
+Implementamos iteraciones concretas basadas en feedback real de testers (v1.0.2 a v1.0.4): guía interactiva, modo claro/oscuro, confirmación al salir en Android, mejoras ASO y validación real de suscripciones y estabilidad.
 ```
-*(252 caracteres)*
+*(223 caracteres)*
 
 ---
 
@@ -107,18 +107,18 @@ Evolvy simplifies progressive overload with fast set/RPE logging, automatic rest
 
 ### 8) What changes did you make based on what you learned during your closed test?
 ```text
-We shipped v1.0.2 with an upgraded onboarding flow and v1.0.3 (code 4) adding a 5-step interactive walkthrough with Skip, Dark/Light/System theme support with adaptive status bar, Android back-button exit confirmation, verified RevenueCat billing, and expanded ASO descriptions.
+We upgraded onboarding in v1.0.2, shipped v1.0.3 (code 4) with a 5-step walkthrough, Dark/Light/System themes, Android back-exit confirmation, and ASO updates, and released v1.0.4 (code 5) refining mobile UX, paywall clarity, and real RevenueCat billing checks.
 ```
-*(279 chars)*
+*(264 chars)*
 
 ### 9) How did you decide that your app is ready for production?
 ```text
-After 14+ days of closed testing with 15 active testers, zero crashes across tested devices and SDKs, all tester UX recommendations implemented and verified in v1.0.3, and Google Play Billing validated through RevenueCat, Evolvy is stable and ready for production.
+After 14+ continuous days with 15 active testers, zero crashes across tested Android devices, all UX improvements verified through v1.0.4 (code 5), and Google Play Billing validated on a real device via RevenueCat, Evolvy is stable and ready for production.
 ```
-*(265 chars)*
+*(257 chars)*
 
 ### 10) *(If prompted)* What did you do differently this time?
 ```text
-We acted directly on structured tester feedback across v1.0.2 and v1.0.3 by adding an interactive walkthrough, full Light/Dark/System theme switching, accidental exit protection on Android, expanded ASO store descriptions, and thorough stability verification.
+We acted directly on structured tester feedback across v1.0.2 to v1.0.4 by adding an interactive walkthrough, Light/Dark/System themes, Android exit confirmation, expanded ASO copy, and real-device billing and stability verification.
 ```
-*(256 chars)*
+*(233 chars)*
