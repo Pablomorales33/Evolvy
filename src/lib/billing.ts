@@ -5,6 +5,8 @@ import { db } from "../firebase";
 
 export const isNative = Capacitor.isNativePlatform();
 export const platform = Capacitor.getPlatform(); // 'android' | 'ios' | 'web'
+export const GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=tech.novasaas.evolvy";
 
 // Public RevenueCat API Keys (configurables vía .env)
 const REVENUECAT_GOOGLE_KEY =
@@ -205,24 +207,20 @@ export async function purchasePlan(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ userId, planType }),
     });
-    const data = await res.json();
-    if (data.url) {
-      window.location.href = data.url;
-      return { success: true, mode: "web" };
+    if (res.ok) {
+      const data = await res.json();
+      if (data.url) {
+        window.location.href = data.url;
+        return { success: true, mode: "web" };
+      }
     }
-    return {
-      success: false,
-      mode: "web",
-      error: data.error || "No se pudo generar la sesión de pago web.",
-    };
   } catch (err: any) {
-    console.error("[Billing] Error en checkout web:", err);
-    return {
-      success: false,
-      mode: "web",
-      error: err?.message || "Error al conectar con la pasarela web.",
-    };
+    console.info("[Billing] Checkout web sin servidor Stripe activo; redirigiendo a Google Play.", err?.message || "");
   }
+
+  // Fallback limpio en Firebase Hosting estático: llevar a la app oficial en Google Play
+  window.open(GOOGLE_PLAY_URL, "_blank", "noopener,noreferrer");
+  return { success: true, mode: "web" };
 }
 
 export interface LocalizedPricing {

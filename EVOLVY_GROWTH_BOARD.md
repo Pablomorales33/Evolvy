@@ -11,7 +11,7 @@
 
 | Área | Estado Actual | Siguiente Hito | Fecha Objetivo |
 | :--- | :--- | :--- | :--- |
-| **Google Play (Release)** | **Solicitud de Acceso a Producción ENVIADA (7 dic)** con `v1.0.4` (`code 5`) aprobada y 14/14 días completados | Esperar aprobación de Google Play (24–72 h) y publicar en Producción | 8–10 dic 2026 |
+| **Google Play (Release)** | **¡PUBLICADA EN VIVO EN PRODUCCIÓN (8 dic 2026)!** (`v1.0.4`, 177 países + resto del mundo) | Reemplazar capturas por los **6 posters US limpios** (`play_store_assets/posters/`) + poner link en bio de `@evolvy.fit` | 9 dic 2026 |
 | **Monetización (RevenueCat)** | **100% VERIFICADO en móvil real (`v1.0.4`)** + Compras anónimas/logueadas OK + **Cuota 15% ACTIVA** en `Novasaas.tech` | Monitorear primeros trials reales al abrir Producción | ~7 dic 2026 |
 | **ASO (US English)** | **6 posters US premium (00–05) regenerados estilo Ladder/Hevy** y verificados visualmente (`play_store_assets/posters/`) | Subir los nuevos posters EN + título `Evolvy: Gym & Strength Tracker` en Google Play Console | Al abrir Producción (~7 dic) |
 | **UX / Diseño Premium** | Walkthrough 5 pasos + Tema Oscuro/Claro/Sistema + Confirmación Atrás Android | Primera auditoría **Mobbin** de Onboarding (`WelcomeStoriesView`) y Paywall (`ProModal`) | Fase 3 |
@@ -37,7 +37,7 @@
 | Prioridad | Área / Agente | Iniciativa | Impacto Esperado | Esfuerzo | Estado |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | **P0** | CRO / QA | Probar compra real con tester de licencia en el móvil y confirmar evento en RevenueCat + hacer `git push` del commit `97b14ad` | Crítico | S | **Completado (5 dic — v1.0.4 verificada en móvil)** |
-| **P0** | Release | Enviar solicitud de Acceso a Producción el Día 14 (7 dic) | Crítico | S | **Enviada (7 dic — en revisión)** |
+| **P0** | Release | Enviar solicitud de Acceso a Producción el Día 14 (7 dic) | Crítico | S | **¡APROBADA A LA PRIMERA! (8 dic)** |
 | **P0** | CRO / UX | Corregir 2 bugs en `ProModal.tsx` / `WelcomeStoriesView.tsx`: timeline de 7 días visible en Plan Mensual e inconsistencia `$` vs `€` | Crítico | S | Completado (2 dic) |
 | **P1** | UX (Mobbin) + CRO | Aplicar mejoras de Auditoría #1 (estilo Ladder/Hevy/Fitbod): paywall compacto con `3,33 €/mes` protagonista, dividir Stage 4 (4A Reveal → 4B Trial) y añadir trigger Pro post-PR en `WorkoutSummaryModal.tsx` | Alto | M | Completado (2 dic) |
 | **P1** | Competencia | Benchmark directo de nicho: Hevy ($24/año), Strong ($30/año), Fitbod ($80–96/año) y Ladder ($180/año) con pantallas Mobbin | Alto | S | Completado (2 dic) |

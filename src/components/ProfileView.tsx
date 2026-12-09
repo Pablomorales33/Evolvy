@@ -6,6 +6,7 @@ import { useTheme, ThemeMode } from "../context/ThemeContext";
 import { auth } from "../firebase";
 import { signOut } from "firebase/auth";
 import { haptic } from "../lib/native";
+import { GOOGLE_PLAY_URL, isNative } from "../lib/billing";
 
 interface ProfileViewProps {
   userProfile: UserProfile;
@@ -108,6 +109,21 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           >
             ⚡ {es ? "ACTIVAR EVOLVY PRO" : "UPGRADE TO EVOLVY PRO"}
           </button>
+        )}
+
+        {/* Enlace directo a Google Play (solo visible en la versión Web) */}
+        {!isNative && (
+          <a
+            href={GOOGLE_PLAY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2.5 w-full py-2.5 px-4 rounded-xl bg-base hover:bg-white/10 border border-white/15 text-xs font-bold text-white flex items-center justify-center gap-2 transition-colors"
+          >
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.609 1.814L13.793 12 3.61 22.186c-.198-.198-.31-.47-.31-.762V2.576c0-.292.112-.564.31-.762zM15.207 13.414l2.486 2.485-11.895 6.81 9.409-9.295zm0-2.828l-9.41-9.295 11.895 6.81-2.485 2.485zm1.414 1.414l3.18-1.819a1.08 1.08 0 010 1.874l-3.18 1.819v-1.874z" fill="#d7ff00"/>
+            </svg>
+            <span>{es ? "Descargar App en Google Play" : "Get Evolvy on Google Play"}</span>
+          </a>
         )}
       </section>
 

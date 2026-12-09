@@ -5,6 +5,8 @@ import { haptic } from "../lib/native";
 import {
   getDefaultPricing,
   getLocalizedPricing,
+  GOOGLE_PLAY_URL,
+  isNative,
   LocalizedPricing,
 } from "../lib/billing";
 
@@ -288,6 +290,18 @@ export const ProModal: React.FC<ProModalProps> = ({
               ? `${pricing.monthlyTotal} facturado mes a mes. Cancela cuando quieras en Google Play.`
               : `${pricing.monthlyTotal} billed monthly. Cancel anytime in Google Play.`}
           </p>
+
+          {!isNative && (
+            <a
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-[#d7ff00] flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <span>{es ? "Descargar App Oficial en Google Play" : "Get the Official App on Google Play"}</span>
+              <span>↗</span>
+            </a>
+          )}
 
           {/* Legal Compliance & Restore Purchases */}
           <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 text-[10px] text-[#8e8e93]">

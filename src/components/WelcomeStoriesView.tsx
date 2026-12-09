@@ -3,7 +3,13 @@ import { motion, AnimatePresence } from "motion/react";
 import confetti from "canvas-confetti";
 import { useLanguage } from "../context/LanguageContext";
 import { haptic } from "../lib/native";
-import { getDefaultPricing, getLocalizedPricing, LocalizedPricing } from "../lib/billing";
+import {
+  getDefaultPricing,
+  getLocalizedPricing,
+  GOOGLE_PLAY_URL,
+  isNative,
+  LocalizedPricing,
+} from "../lib/billing";
 import { OnboardingPreferences } from "../types";
 import {
   Dumbbell,
@@ -401,6 +407,20 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
           >
             {currentSlide.buttonText}
           </button>
+
+          {!isNative && (
+            <a
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+            >
+              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.609 1.814L13.793 12 3.61 22.186c-.198-.198-.31-.47-.31-.762V2.576c0-.292.112-.564.31-.762zM15.207 13.414l2.486 2.485-11.895 6.81 9.409-9.295zm0-2.828l-9.41-9.295 11.895 6.81-2.485 2.485zm1.414 1.414l3.18-1.819a1.08 1.08 0 010 1.874l-3.18 1.819v-1.874z" fill="#d7ff00"/>
+              </svg>
+              <span>{es ? "Descargar App Android en Google Play" : "Get the Android App on Google Play"}</span>
+            </a>
+          )}
         </footer>
       </div>
     );
@@ -1324,6 +1344,18 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
         >
           {es ? "Continuar con versión gratuita básica" : "Continue with basic free version"}
         </button>
+
+        {!isNative && (
+          <a
+            href={GOOGLE_PLAY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-center text-[11px] text-[#d7ff00] hover:underline font-bold flex items-center justify-center gap-1.5 pb-1"
+          >
+            <span>{es ? "Disponible en Google Play (Android)" : "Get Evolvy on Google Play (Android)"}</span>
+            <span>↗</span>
+          </a>
+        )}
       </footer>
     </div>
   );
