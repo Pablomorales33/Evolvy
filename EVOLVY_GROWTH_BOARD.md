@@ -3,7 +3,7 @@
 > **App activa:** Evolvy (`tech.novasaas.evolvy`)  
 > **Mercado objetivo principal:** Norteamérica (EE.UU. / Canadá — inglés nativo US, precios en `$`)  
 > **Norte estratégico:** Ser la app #1 de entrenamiento de fuerza e hipertrofia por calidad premium, cero fricción en el gimnasio y crecimiento sostenido de suscriptores Pro.  
-> **Última actualización:** 8 de diciembre de 2026
+> **Última actualización:** 10 de diciembre de 2026
 
 ---
 
@@ -15,7 +15,7 @@
 | **Monetización (RevenueCat)** | **100% VERIFICADO en móvil real (`v1.0.4`)** + Compras anónimas/logueadas OK + **Cuota 15% ACTIVA** en `Novasaas.tech` | Monitorear primeros trials reales al abrir Producción | ~7 dic 2026 |
 | **ASO (US English)** | **6 posters US premium (00–05) regenerados estilo Ladder/Hevy** y verificados visualmente (`play_store_assets/posters/`) | Subir los nuevos posters EN + título `Evolvy: Gym & Strength Tracker` en Google Play Console | Al abrir Producción (~7 dic) |
 | **UX / Diseño Premium** | Walkthrough 5 pasos + Tema Oscuro/Claro/Sistema + Confirmación Atrás Android | Primera auditoría **Mobbin** de Onboarding (`WelcomeStoriesView`) y Paywall (`ProModal`) | Fase 3 |
-| **Marketing (Content Engine)** | **20/20 Reels US + 20/20 portadas premium** listos (`marketing/output/` y `covers/`), **Instagram `@evolvy.fit`** activo y **TikTok `@evolvy.fit`** programado 10 días (8–17 dic) | Publicar/programar Reels `02`–`20` en Instagram con portadas premium y abrir YouTube Shorts | 9–12 dic 2026 |
+| **Marketing (Content Engine)** | **4 canales US activos:** TikTok `@evolvy.fit` (10 prog.), IG `@evolvy.fit` (#01–#02), YouTube Shorts `@getevolvy` (banner + #01–#02), Reddit `r/droidappshowcase` verificado + **20/20 Reels y portadas** | Post nativo en `r/SideProject` (11 dic), programar Shorts `#03`–`#10` y subir 6 posters limpios en Play Console | 11 dic 2026 |
 | **QA & Estabilidad** | `npm run lint` (`tsc --noEmit`) = 0 errores, 0 crashes reportados por 15 testers | Conectar Chrome remoto para QA visual automático en `localhost:3000` | Inmediato |
 
 ---
