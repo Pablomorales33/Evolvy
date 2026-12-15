@@ -9,6 +9,7 @@ import {
   GOOGLE_PLAY_URL,
   isNative,
   LocalizedPricing,
+  platform,
 } from "../lib/billing";
 import { OnboardingPreferences } from "../types";
 import {
@@ -1252,7 +1253,11 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
                     <span className="text-[10px] font-mono text-[#00a2ff]">{es ? "AVISO" : "REMINDER"}</span>
                   </div>
                   <p className="text-[11px] text-[#cbd5e1] leading-tight mt-0.5">
-                    {es
+                    {platform === "ios"
+                      ? es
+                        ? "Apple te avisa antes de terminar la prueba. Cero cargos sorpresa."
+                        : "Apple alerts you before the trial ends. Zero surprise charges."
+                      : es
                       ? "Google Play te avisa antes de terminar la prueba. Cero cargos sorpresa."
                       : "Google Play alerts you before the trial ends. Zero surprise charges."}
                   </p>
@@ -1274,7 +1279,11 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
                     <span className="text-[10px] font-mono text-[#d7ff00] font-black">{es ? "AHORRAS 52%" : "SAVE 52%"}</span>
                   </div>
                   <p className="text-[11px] text-[#cbd5e1] leading-tight mt-0.5">
-                    {es
+                    {platform === "ios"
+                      ? es
+                        ? `${pricing.annualTotal}/año facturado anualmente. Cancela en 1 toque desde App Store.`
+                        : `${pricing.annualTotal}/year billed annually. Cancel in 1 tap inside the App Store.`
+                      : es
                       ? `${pricing.annualTotal}/año facturado anualmente. Cancela en 1 toque desde Google Play.`
                       : `${pricing.annualTotal}/year billed annually. Cancel in 1 tap inside Google Play.`}
                   </p>
@@ -1282,13 +1291,25 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
               </div>
             </div>
 
-            {/* Google Play Security Badge */}
+            {/* Store Security Badge */}
             <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[10px] text-[#8e8e93]">
               <div className="flex items-center gap-1.5">
-                <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M3.609 1.814L13.793 12 3.61 22.186c-.198-.198-.31-.47-.31-.762V2.576c0-.292.112-.564.31-.762zM15.207 13.414l2.486 2.485-11.895 6.81 9.409-9.295zm0-2.828l-9.41-9.295 11.895 6.81-2.485 2.485zm1.414 1.414l3.18-1.819a1.08 1.08 0 010 1.874l-3.18 1.819v-1.874z" fill="#00a2ff"/>
-                </svg>
-                <span>{es ? "Facturación protegida por Google Play" : "Billed securely via Google Play"}</span>
+                {platform === "ios" ? (
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#d7ff00]" />
+                ) : (
+                  <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3.609 1.814L13.793 12 3.61 22.186c-.198-.198-.31-.47-.31-.762V2.576c0-.292.112-.564.31-.762zM15.207 13.414l2.486 2.485-11.895 6.81 9.409-9.295zm0-2.828l-9.41-9.295 11.895 6.81-2.485 2.485zm1.414 1.414l3.18-1.819a1.08 1.08 0 010 1.874l-3.18 1.819v-1.874z" fill="#00a2ff"/>
+                  </svg>
+                )}
+                <span>
+                  {platform === "ios"
+                    ? es
+                      ? "Facturación protegida por Apple"
+                      : "Billed securely via Apple"
+                    : es
+                    ? "Facturación protegida por Google Play"
+                    : "Billed securely via Google Play"}
+                </span>
               </div>
               <span className="text-white/80 font-medium">{es ? "Cancela cuando quieras" : "Cancel anytime"}</span>
             </div>

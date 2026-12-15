@@ -8,6 +8,7 @@ import {
   GOOGLE_PLAY_URL,
   isNative,
   LocalizedPricing,
+  platform,
 } from "../lib/billing";
 
 interface ProModalProps {
@@ -29,6 +30,7 @@ export const ProModal: React.FC<ProModalProps> = ({
 }) => {
   const { language } = useLanguage();
   const es = language === "es";
+  const storeName = platform === "ios" ? "App Store" : "Google Play";
 
   const [selectedPlan, setSelectedPlan] = useState<"annual" | "monthly">("annual");
   const [pricing, setPricing] = useState<LocalizedPricing>(() => getDefaultPricing(es));
@@ -250,8 +252,8 @@ export const ProModal: React.FC<ProModalProps> = ({
               <span className="material-symbols-outlined text-[16px] text-[#d7ff00] shrink-0">verified_user</span>
               <span>
                 {es
-                  ? `Acceso inmediato por ${pricing.monthlyTotal}/mes. Sin permanencia: cancela en 1 toque en Google Play.`
-                  : `Instant access at ${pricing.monthlyTotal}/mo. No commitment — cancel in 1 tap on Google Play.`}
+                  ? `Acceso inmediato por ${pricing.monthlyTotal}/mes. Sin permanencia: cancela en 1 toque en ${storeName}.`
+                  : `Instant access at ${pricing.monthlyTotal}/mo. No commitment — cancel in 1 tap on ${storeName}.`}
               </span>
             </div>
           )}
@@ -284,11 +286,11 @@ export const ProModal: React.FC<ProModalProps> = ({
           <p className="text-center text-[10px] text-[#8e8e93] leading-snug">
             {selectedPlan === "annual"
               ? es
-                ? `${pricing.zeroToday} hoy • Luego ${pricing.annualTotal}/año (${pricing.annualPerMonth}/mes). Cancela cuando quieras en Google Play.`
-                : `${pricing.zeroToday} today • Then ${pricing.annualTotal}/year (${pricing.annualPerMonth}/mo). Cancel anytime in Google Play.`
+                ? `${pricing.zeroToday} hoy • Luego ${pricing.annualTotal}/año (${pricing.annualPerMonth}/mes). Cancela cuando quieras en ${storeName}.`
+                : `${pricing.zeroToday} today • Then ${pricing.annualTotal}/year (${pricing.annualPerMonth}/mo). Cancel anytime in ${storeName}.`
               : es
-              ? `${pricing.monthlyTotal} facturado mes a mes. Cancela cuando quieras en Google Play.`
-              : `${pricing.monthlyTotal} billed monthly. Cancel anytime in Google Play.`}
+              ? `${pricing.monthlyTotal} facturado mes a mes. Cancela cuando quieras en ${storeName}.`
+              : `${pricing.monthlyTotal} billed monthly. Cancel anytime in ${storeName}.`}
           </p>
 
           {!isNative && (

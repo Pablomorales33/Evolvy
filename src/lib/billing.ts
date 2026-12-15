@@ -189,11 +189,15 @@ export async function purchasePlan(
           userCancelled: true,
         };
       }
-      console.error("[Billing] Error en compra nativa Google Play:", err);
+      console.error("[Billing] Error en compra nativa:", err);
       return {
         success: false,
         mode: platform === "android" ? "google_play" : "apple_store",
-        error: err?.message || "No se pudo procesar la suscripción en Google Play.",
+        error:
+          err?.message ||
+          (platform === "ios"
+            ? "No se pudo procesar la suscripción en App Store."
+            : "No se pudo procesar la suscripción en Google Play."),
       };
     }
   }

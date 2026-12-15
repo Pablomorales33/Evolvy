@@ -1,0 +1,55 @@
+workflows:
+  evolvy-ios-testflight:
+    name: Evolvy iOS (TestFlight & App Store)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: EvolvyAppStoreConnect
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: tech.novasaas.evolvy
+      groups:
+        - evolvy_env
+      vars:
+        BUNDLE_ID: "tech.novasaas.evolvy"
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install Node dependencies
+        script: |
+          npm ci
+      - name: Build web bundle (Vite)
+        script: |
+          npm run build
+      - name: Sync Capacitor iOS (SPM)
+        script: |
+          npx cap sync ios
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles
+      - name: Increment iOS build number
+        script: |
+          cd "$CM_BUILD_DIR/ios/App"
+          if [ -n "$APP_STORE_APPLE_ID" ]; then
+            LATEST_BUILD_NUMBER=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+            agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
+          else
+            agvtool new-version -all "$PROJECT_BUILD_NUMBER"
+          fi
+      - name: Build signed IPA
+        script: |
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
