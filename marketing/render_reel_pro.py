@@ -25,6 +25,7 @@ BROLL_DIR = BASE_DIR / "broll_gym"
 MUSIC_DIR = BASE_DIR / "music"
 OUTPUT_DIR = BASE_DIR / "output"
 COVERS_DIR = BASE_DIR / "covers"
+POSTERS_DIR = EVOLVY_DIR / "play_store_assets" / "posters"
 SCRIPTS_CSV = BASE_DIR / "scripts_batch_us_01.csv"
 APP_ICON = EVOLVY_DIR / "public" / "images" / "evolvy-icon.png"
 
@@ -313,6 +314,92 @@ def render_premium_cover(
     return out_png
 
 
+def select_app_screens(screen_hint: str) -> list[Path]:
+    """Elige las 2 pantallas reales de Evolvy más relevantes según la columna evolvy_screen_to_show."""
+    hint = (screen_hint or "").lower()
+    mapping = [
+        (("player", "log set", "rpe", "rest timer", "weight/reps"), "02_poster_workout_player.png"),
+        (("recovery", "readiness", "fatigue", "map"), "04_poster_recovery.png"),
+        (("coach", "ai ", "chat", "split", "routine"), "03_poster_coach_chat.png"),
+        (("1rm", "trophy", "pr", "streak", "heatmap", "profile", "pro", "paywall", "trial"), "05_poster_athlete_pro.png"),
+        (("dashboard", "onboarding", "blueprint", "90-day"), "01_poster_dashboard.png"),
+    ]
+    chosen: list[Path] = []
+    for keywords, fname in mapping:
+        if any(k in hint for k in keywords):
+            p = POSTERS_DIR / fname
+            if p.exists() and p not in chosen:
+                chosen.append(p)
+    for fallback in ("02_poster_workout_player.png", "04_poster_recovery.png", "01_poster_dashboard.png"):
+        if len(chosen) >= 2:
+            break
+        p = POSTERS_DIR / fallback
+        if p.exists() and p not in chosen:
+            chosen.append(p)
+    return chosen[:2]
+
+
+def render_app_showcase_frame(poster_path: Path, out_png: Path) -> None:
+    """Compone una vista cinematográfica 1080x1920 de la pantalla real de Evolvy lista para Ken Burns zoom."""
+    base = Image.new("RGBA", (W, H), (7, 9, 13, 255))
+    poster = Image.open(poster_path).convert("RGBA")
+
+    # Escalar poster al ancho completo para nitidez máxima
+    pw, ph = 980, int(980 * poster.height / poster.width)
+    if ph > 1720:
+        ph = 1720
+        pw = int(ph * poster.width / poster.height)
+    poster_resized = poster.resize((pw, ph), Image.Resampling.LANCZOS)
+
+    mask = Image.new("L", (pw, ph), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw, ph], radius=44, fill=255)
+    x0 = (W - pw) // 2
+    y0 = max(130, (H - ph) // 2 + 10)
+
+    # Sutil marco brillante en verde Volt
+    draw = ImageDraw.Draw(base)
+    draw.rounded_rectangle(
+        [x0 - 4, y0 - 4, x0 + pw + 4, y0 + ph + 4],
+        radius=48,
+        outline=(215, 255, 0, 145),
+        width=3,
+    )
+    base.paste(poster_resized, (x0, y0), mask)
+
+    # Degradado inferior suave para que los subtítulos en y~1210..1450 siempre se lean nítidos
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for y in range(1060, H):
+        ratio = (y - 1060) / (H - 1060)
+        alpha = int(175 * (ratio ** 1.25))
+        sd.line([(0, y), (W, y)], fill=(5, 7, 10, alpha))
+    base = Image.alpha_composite(base, shade)
+    draw = ImageDraw.Draw(base)
+
+    # Pill superior limpio: "INSIDE EVOLVY APP"
+    f_pill = load_font(28)
+    pill_txt = "INSIDE EVOLVY APP"
+    tw = draw.textbbox((0, 0), pill_txt, font=f_pill)[2]
+    pill_w = tw + 82
+    px = (W - pill_w) // 2
+    py = 62
+    draw.rounded_rectangle(
+        [px, py, px + pill_w, py + 54],
+        radius=27,
+        fill=(14, 18, 24, 235),
+        outline=(215, 255, 0, 185),
+        width=2,
+    )
+    if APP_ICON.exists():
+        ic = Image.open(APP_ICON).convert("RGBA").resize((36, 36), Image.Resampling.LANCZOS)
+        imask = Image.new("L", (36, 36), 0)
+        ImageDraw.Draw(imask).rounded_rectangle([0, 0, 36, 36], radius=10, fill=255)
+        base.paste(ic, (px + 14, py + 9), imask)
+    draw.text((px + 62, py + 11), pill_txt, font=f_pill, fill=VOLT)
+
+    base.convert("RGB").save(out_png, quality=95)
+
+
 def resolve_music_path(music_arg: str, vid_num: int = 1) -> Path | None:
     """Devuelve la pista musical elegida o rota automáticamente entre las disponibles en music/."""
     if music_arg == "none":
@@ -333,10 +420,12 @@ def render_video_by_row(
     audio_path: str = "",
     music_path: str = "",
     music_db: float = -10.0,
+    out_name: str = "",
+    app_showcase: bool = True,
 ) -> Path:
     vid_num = int(row["id"])
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    out_mp4 = OUTPUT_DIR / f"evolvy_us_{row['id']}_{row['account_slot']}.mp4"
+    out_mp4 = OUTPUT_DIR / (out_name if out_name else f"evolvy_us_{row['id']}_{row['account_slot']}.mp4")
 
     has_audio = bool(audio_path and Path(audio_path).exists())
     resolved_music = resolve_music_path(music_path, vid_num=vid_num)
@@ -352,32 +441,52 @@ def render_video_by_row(
     # Rotar combinaciones distintas de 6 clips para cada vídeo (cero repetidos)
     start_idx = (vid_num * 3) % len(clips)
     chosen_clips = [clips[(start_idx + i * 2) % len(clips)] for i in range(num_cuts)]
+    app_screens = select_app_screens(row.get("evolvy_screen_to_show", "")) if app_showcase else []
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         seg_files: list[Path] = []
 
-        print(f"✂️  [{row['id']}/20] Montando {num_cuts} cortes rápidos 9:16 ({total_dur:.1f}s)...")
+        print(f"✂️  [{row['id']}/20] Montando {num_cuts} cortes rápidos 9:16 + App Showcase ({total_dur:.1f}s)...")
         for i, clip in enumerate(chosen_clips):
             seg_mp4 = tmp_dir / f"seg_{i:02d}.mp4"
-            # Variar segundo de inicio para frescura visual
-            ss_offset = 0.8 + ((vid_num + i) % 4) * 0.7
-            cmd_seg = [
-                ffmpeg_exe, "-y",
-                "-ss", f"{ss_offset:.1f}",
-                "-stream_loop", "-1",
-                "-i", str(clip),
-                "-t", f"{cut_dur:.3f}",
-                "-vf", (
-                    f"scale={W}:{H}:force_original_aspect_ratio=increase,"
-                    f"crop={W}:{H},fps=30,"
-                    f"eq=brightness=-0.07:contrast=1.15:saturation=0.86,"
-                    f"vignette=PI/4"
-                ),
-                "-an",
-                "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
-                str(seg_mp4),
-            ]
+            # En los cortes 2 y 4 mostrar las pantallas reales de Evolvy con zoom cinematográfico suave
+            if app_showcase and i in (2, 4) and len(app_screens) >= (1 if i == 2 else 2):
+                screen_path = app_screens[0] if i == 2 else app_screens[1]
+                showcase_png = tmp_dir / f"showcase_{i:02d}.png"
+                render_app_showcase_frame(screen_path, showcase_png)
+                frames = max(30, int(round(cut_dur * 30)))
+                cmd_seg = [
+                    ffmpeg_exe, "-y",
+                    "-loop", "1",
+                    "-i", str(showcase_png),
+                    "-t", f"{cut_dur:.3f}",
+                    "-vf", (
+                        f"zoompan=z='min(zoom+0.0009,1.07)':d={frames}:"
+                        f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps=30"
+                    ),
+                    "-an",
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
+                    str(seg_mp4),
+                ]
+            else:
+                ss_offset = 0.8 + ((vid_num + i) % 4) * 0.7
+                cmd_seg = [
+                    ffmpeg_exe, "-y",
+                    "-ss", f"{ss_offset:.1f}",
+                    "-stream_loop", "-1",
+                    "-i", str(clip),
+                    "-t", f"{cut_dur:.3f}",
+                    "-vf", (
+                        f"scale={W}:{H}:force_original_aspect_ratio=increase,"
+                        f"crop={W}:{H},fps=30,"
+                        f"eq=brightness=-0.07:contrast=1.15:saturation=0.86,"
+                        f"vignette=PI/4"
+                    ),
+                    "-an",
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
+                    str(seg_mp4),
+                ]
             subprocess.run(cmd_seg, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
             seg_files.append(seg_mp4)
 
@@ -498,6 +607,8 @@ def main() -> None:
     parser.add_argument("--audio", type=str, default="", help="Ruta opcional a pista de voz MP3")
     parser.add_argument("--music", type=str, default="", help="Ruta opcional a música de fondo (usa 'none' para desactivar)")
     parser.add_argument("--music-db", type=float, default=-10.0, help="Volumen de la música en dB debajo de la voz (default: -10)")
+    parser.add_argument("--out", type=str, default="", help="Nombre opcional del MP4 de salida")
+    parser.add_argument("--no-app", action="store_true", help="Desactivar pantallas reales de Evolvy (solo B-roll)")
     args = parser.parse_args()
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -519,6 +630,8 @@ def main() -> None:
         audio_path=args.audio,
         music_path=args.music,
         music_db=args.music_db,
+        out_name=args.out,
+        app_showcase=not args.no_app,
     )
 
 

@@ -3,7 +3,7 @@
 > **App activa:** Evolvy (`tech.novasaas.evolvy`)  
 > **Mercado objetivo principal:** Norteamérica (EE.UU. / Canadá — inglés nativo US, precios en `$`)  
 > **Norte estratégico:** Ser la app #1 de entrenamiento de fuerza e hipertrofia por calidad premium, cero fricción en el gimnasio y crecimiento sostenido de suscriptores Pro.  
-> **Última actualización:** 10 de diciembre de 2026
+> **Última actualización:** 11 de diciembre de 2026
 
 ---
 
@@ -11,11 +11,11 @@
 
 | Área | Estado Actual | Siguiente Hito | Fecha Objetivo |
 | :--- | :--- | :--- | :--- |
-| **Google Play (Release)** | **¡PUBLICADA EN VIVO EN PRODUCCIÓN (8 dic 2026)!** (`v1.0.4`, 177 países + resto del mundo) | Reemplazar capturas por los **6 posters US limpios** (`play_store_assets/posters/`) + poner link en bio de `@evolvy.fit` | 9 dic 2026 |
+| **Google Play (Release)** | **¡PUBLICADA EN VIVO (`v1.0.4`)** + **6 posters US limpios** y título `Evolvy: Gym & Strength Tracker` actualizados (11 dic) + **10 usuarios reales** en RevenueCat (DE/IN/TH/ES/US) | Conseguir primeras 5–10 reseñas reales y monitorear primeros trials | Dic 2026 |
 | **Monetización (RevenueCat)** | **100% VERIFICADO en móvil real (`v1.0.4`)** + Compras anónimas/logueadas OK + **Cuota 15% ACTIVA** en `Novasaas.tech` | Monitorear primeros trials reales al abrir Producción | ~7 dic 2026 |
 | **ASO (US English)** | **6 posters US premium (00–05) regenerados estilo Ladder/Hevy** y verificados visualmente (`play_store_assets/posters/`) | Subir los nuevos posters EN + título `Evolvy: Gym & Strength Tracker` en Google Play Console | Al abrir Producción (~7 dic) |
 | **UX / Diseño Premium** | Walkthrough 5 pasos + Tema Oscuro/Claro/Sistema + Confirmación Atrás Android | Primera auditoría **Mobbin** de Onboarding (`WelcomeStoriesView`) y Paywall (`ProModal`) | Fase 3 |
-| **Marketing (Content Engine)** | **4 canales US activos:** TikTok `@evolvy.fit` (10 prog.), IG `@evolvy.fit` (#01–#02), YouTube Shorts `@getevolvy` (banner + #01–#02), Reddit `r/droidappshowcase` verificado + **20/20 Reels y portadas** | Post nativo en `r/SideProject` (11 dic), programar Shorts `#03`–`#10` y subir 6 posters limpios en Play Console | 11 dic 2026 |
+| **Marketing (Content Engine)** | **4 canales US activos:** TikTok `@evolvy.fit` (10 prog.), IG `@evolvy.fit` (#01–#02), YouTube Shorts `@getevolvy` (banner + #01–#02), Reddit (`r/droidappshowcase` + `r/SideProject` con vídeo y comentarios) + **20/20 Reels y portadas** | Terminar de programar Shorts `#03`–`#10`, subir IG `#03` y preparar Lote 2 con pantallas reales de Evolvy | 12 dic 2026 |
 | **QA & Estabilidad** | `npm run lint` (`tsc --noEmit`) = 0 errores, 0 crashes reportados por 15 testers | Conectar Chrome remoto para QA visual automático en `localhost:3000` | Inmediato |
 
 ---
