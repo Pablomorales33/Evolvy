@@ -1,5 +1,5 @@
 # 📅 Resumen del Día y Plan para Próxima Sesión (Evolvy)
-**Última actualización:** 15 de diciembre de 2026
+**Última actualización:** 16 de diciembre de 2026 (12:40)
 
 ---
 
@@ -30,13 +30,24 @@
 
 ---
 
-## 🎯 Plan para Mañana — Miércoles 16 de diciembre de 2026
+## 🎯 Progreso de Hoy — Miércoles 16 de diciembre de 2026
 
-- [ ] **1. Evolvy iOS (App Store — sin Mac, desde Windows) — PRIORIDAD #1:**
-  - **Apple Developer Program PAGADO (15 dic, 99 €)** — en espera de correo de activación (24–48 h).
-  - Añadir plataforma iOS en Capacitor (`@capacitor/ios` + `npx cap add ios`), verificar **Sign in with Apple** (requisito obligatorio de Apple) y configurar compilación en la nube gratis con **Codemagic** (Mac M2) para subir `.ipa` a **TestFlight** y probarlo en el **iPhone 14 Pro**.
-  - Al activarse App Store Connect: crear app `tech.novasaas.evolvy`, suscripciones `evolvy_pro_annual` (7 días gratis) y `evolvy_pro_monthly`, conectar a **RevenueCat** (`VITE_REVENUECAT_APPLE_KEY`) y solicitar **Apple Small Business Program (15% comisión)**.
-- [ ] **2. Distribución US (YouTube Shorts + GeeLark US):**
+- [x] **1. Evolvy iOS — Fase 1 (Código y Compilación Nube) COMPLETADA (`20c2aef`):**
+  - **Apple Developer Program ACTIVO** ✅.
+  - Proyecto nativo iOS (`ios/`, Capacitor 8 + Swift Package Manager) generado y sincronizado con 5 plugins nativos.
+  - Icono `1024×1024` opaco + Splash `#0a0a0a`, `Info.plist` (`NSFaceIDUsageDescription` + `ITSAppUsesNonExemptEncryption = false`), textos de paywall adaptados a App Store en iOS (`ProModal.tsx`, `WelcomeStoriesView.tsx`, `billing.ts`) y `codemagic.yaml` listo.
+  - Confirmado que Evolvy usa email/password + Face ID (sin Google Sign-In), por lo que no requiere Sign in with Apple en v1.0. `npm run lint` = 0 errores.
+- [x] **2. App Store Connect (Pasos 1–3) COMPLETADOS:**
+  - Bundle ID `tech.novasaas.evolvy` registrado en Apple Developer.
+  - App **`Gym & Strength Tracker: Evolvy`** creada en App Store Connect (`evolvy-ios-001`, Inglés EE. UU.).
+  - Clave API `Codemagic` (rol Administración) generada en App Store Connect.
+- [ ] **3. Siguiente al volver — Conectar Codemagic + Primer Build a TestFlight (iPhone 14 Pro):**
+  - Descargar el archivo `.p8` de la clave `Codemagic` (si aún no se descargó), registrarse en `codemagic.io` con GitHub, conectar el repo `Evolvy` y configurar la integración `EvolvyAppStoreConnect`.
+  - Lanzar el workflow `evolvy-ios-testflight` y probar Evolvy en el **iPhone 14 Pro** vía **TestFlight**.
+- [ ] **4. Suscripciones iOS + RevenueCat + Envío a App Store Review:**
+  - Crear `evolvy_pro_annual` (7 días gratis) y `evolvy_pro_monthly` en App Store Connect, conectar iOS en **RevenueCat** (`VITE_REVENUECAT_APPLE_KEY`), subir capturas/ficha y enviar a revisión.
+  - Solicitar **Apple Small Business Program (15% comisión)**.
+- [ ] **5. Distribución US (YouTube Shorts + GeeLark US):**
   - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
   - En GeeLark (`Evolvy US TikTok #1`, 🇺🇸 Nueva York, Wallet `$5.50` + IPRoyal 2 GB): probar registro limpio en TikTok tras tocar `Skip` y ver 5 vídeos como invitado.
 - [ ] *(Antes del 15 feb 2027 — `v1.0.5` Android)*: activar `minifyEnabled true` (R8) en `android/app/build.gradle`.
