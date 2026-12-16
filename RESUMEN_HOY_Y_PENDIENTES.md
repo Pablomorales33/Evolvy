@@ -1,5 +1,5 @@
 # 📅 Resumen del Día y Plan para Próxima Sesión (Evolvy)
-**Última actualización:** 16 de diciembre de 2026 (12:40)
+**Última actualización:** 16 de diciembre de 2026 (21:23)
 
 ---
 
@@ -41,13 +41,24 @@
   - Bundle ID `tech.novasaas.evolvy` registrado en Apple Developer.
   - App **`Gym & Strength Tracker: Evolvy`** creada en App Store Connect (`evolvy-ios-001`, Inglés EE. UU.).
   - Clave API `Codemagic` (rol Administración) generada en App Store Connect.
-- [ ] **3. Siguiente al volver — Conectar Codemagic + Primer Build a TestFlight (iPhone 14 Pro):**
-  - Descargar el archivo `.p8` de la clave `Codemagic` (si aún no se descargó), registrarse en `codemagic.io` con GitHub, conectar el repo `Evolvy` y configurar la integración `EvolvyAppStoreConnect`.
-  - Lanzar el workflow `evolvy-ios-testflight` y probar Evolvy en el **iPhone 14 Pro** vía **TestFlight**.
-- [ ] **4. Suscripciones iOS + RevenueCat + Envío a App Store Review:**
-  - Crear `evolvy_pro_annual` (7 días gratis) y `evolvy_pro_monthly` en App Store Connect, conectar iOS en **RevenueCat** (`VITE_REVENUECAT_APPLE_KEY`), subir capturas/ficha y enviar a revisión.
-  - Solicitar **Apple Small Business Program (15% comisión)**.
-- [ ] **5. Distribución US (YouTube Shorts + GeeLark US):**
+- [x] **3. Codemagic + Primer Build iOS en TestFlight (iPhone 14 Pro) — COMPLETADO (`140e1af`):**
+  - Cuenta Codemagic conectada a GitHub (`Pablomorales33/Evolvy`) + integración `EvolvyAppStoreConnect` activa (🟢) + grupo `evolvy_env` creado.
+  - Compilado y firmado automáticamente `App.ipa` (19.59 MB) en Mac mini M2 en la nube (sin Mac físico) y subido a **App Store Connect → TestFlight (`1.0 (3)`)**.
+  - **Evolvy instalada y probada en el iPhone 14 Pro de Pablo** vía TestFlight — ¡se ve fina a la primera! 🎉📱
+
+---
+
+## 🎯 Plan para Mañana — Jueves 17 de diciembre de 2026 (¡Enviar Evolvy al App Store!)
+
+- [ ] **1. Suscripciones iOS + RevenueCat + Build Final (15–20 min):**
+  - En App Store Connect → Distribución → Suscripciones: crear grupo `Evolvy Pro` + `evolvy_pro_annual` (`$39.99/año`, 7 días gratis) y `evolvy_pro_monthly` (`$6.99/mes`) *(y verificar acuerdos/datos bancarios en Negocio)*.
+  - En RevenueCat: añadir app iOS, copiar `VITE_REVENUECAT_APPLE_KEY`, añadirla al grupo `evolvy_env` en Codemagic y lanzar el build final (4 min).
+- [ ] **2. Ficha del App Store y Envío a Revisión (15 min):**
+  - Redimensionar los 6 posters US al tamaño exacto de iPhone 6.7"/6.9" (`1290×2796` / `1320×2868`) con `sharp`.
+  - Completar subtítulo, keywords, descripción, privacidad, edad y cuenta demo → pulsar **Enviar a revisión** (24–48 h).
+- [ ] **3. Apple Small Business Program (3 min):**
+  - Solicitar reducción de comisión de Apple del **30% al 15%**.
+- [ ] **4. Distribución US (YouTube Shorts + GeeLark US):**
   - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
   - En GeeLark (`Evolvy US TikTok #1`, 🇺🇸 Nueva York, Wallet `$5.50` + IPRoyal 2 GB): probar registro limpio en TikTok tras tocar `Skip` y ver 5 vídeos como invitado.
 - [ ] *(Antes del 15 feb 2027 — `v1.0.5` Android)*: activar `minifyEnabled true` (R8) en `android/app/build.gradle`.
