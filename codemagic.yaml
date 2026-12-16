@@ -6,9 +6,6 @@ workflows:
     integrations:
       app_store_connect: EvolvyAppStoreConnect
     environment:
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: tech.novasaas.evolvy
       groups:
         - evolvy_env
       vars:
@@ -27,8 +24,13 @@ workflows:
       - name: Sync Capacitor iOS (SPM)
         script: |
           npx cap sync ios
-      - name: Set up code signing settings on Xcode project
+      - name: Set up code signing (auto-create certificate & profile)
         script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
           xcode-project use-profiles
       - name: Increment iOS build number
         script: |
