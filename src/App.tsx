@@ -17,6 +17,7 @@ import { AuthView } from "./components/AuthView";
 import { LegalView, LegalDocType } from "./components/LegalView";
 import { ExitConfirmModal } from "./components/ExitConfirmModal";
 import { AppWalkthrough } from "./components/AppWalkthrough";
+import { SplashIntro } from "./components/SplashIntro";
 
 // Firebase integration
 import { auth, db } from "./firebase";
@@ -75,6 +76,9 @@ const getInitialLegalScreen = (): LegalDocType | null => {
 };
 
 export default function App() {
+  // Intro animado estilo Ladder al abrir la app
+  const [showSplash, setShowSplash] = useState<boolean>(() => !getInitialLegalScreen());
+
   // Navegación & Bienvenida
   const [showWelcome, setShowWelcome] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
@@ -557,10 +561,15 @@ export default function App() {
 
   if (showWelcome) {
     return (
-      <WelcomeStoriesView
-        onComplete={handleCompleteOnboarding}
-        onRequestProUpgrade={handleUpgradeToPro}
-      />
+      <>
+        <AnimatePresence>
+          {showSplash && <SplashIntro onFinish={() => setShowSplash(false)} />}
+        </AnimatePresence>
+        <WelcomeStoriesView
+          onComplete={handleCompleteOnboarding}
+          onRequestProUpgrade={handleUpgradeToPro}
+        />
+      </>
     );
   }
 
@@ -581,6 +590,10 @@ export default function App() {
 
   return (
     <div className="min-h-[100dvh] bg-base text-white flex flex-col">
+      <AnimatePresence>
+        {showSplash && <SplashIntro onFinish={() => setShowSplash(false)} />}
+      </AnimatePresence>
+
       {/* Header: tira semanal en Workouts; título + atrás en sub-pantallas */}
       {screen === "home" ? (
         <TopAppBar
