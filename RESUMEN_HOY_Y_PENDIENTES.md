@@ -1,5 +1,5 @@
 # 📅 Resumen del Día y Plan para Próxima Sesión (Evolvy)
-**Última actualización:** 16 de diciembre de 2026 (21:23)
+**Última actualización:** 17 de diciembre de 2026 (22:41)
 
 ---
 
@@ -48,17 +48,32 @@
 
 ---
 
-## 🎯 Plan para Mañana — Jueves 17 de diciembre de 2026 (¡Enviar Evolvy al App Store!)
+## 🎯 Progreso de Hoy — Jueves 17 de diciembre de 2026
 
-- [ ] **1. Suscripciones iOS + RevenueCat + Build Final (15–20 min):**
-  - En App Store Connect → Distribución → Suscripciones: crear grupo `Evolvy Pro` + `evolvy_pro_annual` (`$39.99/año`, 7 días gratis) y `evolvy_pro_monthly` (`$6.99/mes`) *(y verificar acuerdos/datos bancarios en Negocio)*.
-  - En RevenueCat: añadir app iOS, copiar `VITE_REVENUECAT_APPLE_KEY`, añadirla al grupo `evolvy_env` en Codemagic y lanzar el build final (4 min).
+- [x] **1. 3 Mejoras UX Críticas implementadas y subidas a GitHub (`c9e7c7a`):**
+  - **Chat Coach Sam IA real** (`src/lib/coachAi.ts` + `CommunityView.tsx`): conectado a Gemini 2.5 Flash con historial, idioma ES/EN y volumen semanal + motor inteligente offline de respaldo + indicador *"escribiendo..."* + chips rápidos. Eliminada la respuesta fija y la tarjeta fake de *"Voice Note"*.
+  - **Adiós al vídeo placeholder** (`CommunityView.tsx`): sustituido por tarjeta interactiva *"Plan de la Semana"* (cero botones Play muertos para pasar Apple Review Guideline 2.1).
+  - **Intro animado estilo Ladder** (`src/components/SplashIntro.tsx` + `src/App.tsx`): intro de 1.5s con mancuerna Volt Lime y desvanecimiento suave hacia la app. `npm run lint` = 0 errores.
+- [x] **2. Suscripciones iOS en App Store Connect COMPLETADAS (`En preparación para el envío`):**
+  - Grupo **`Evolvy Pro`** con localización `Inglés (EE. UU.)`.
+  - **`evolvy_pro_annual`** (`$39.99/año` + oferta de introducción **7 días gratis**).
+  - **`evolvy_pro_monthly`** (`$6.99/mes`).
+- [x] **3. Posters oficiales iPhone App Store generados:**
+  - 5 posters US en `1290×2796` RGB sin transparencia listos en `Evolvy/app_store_assets/iphone/`.
+
+---
+
+## 🚀 Plan para Mañana — Viernes 18 de diciembre de 2026 (¡Enviar Evolvy al App Store!)
+
+- [ ] **1. Conectar iOS en RevenueCat + Build Final en Codemagic (10 min):**
+  - En RevenueCat (`Evolvy`): añadir app **App Store** (`tech.novasaas.evolvy`), vincular `evolvy_pro_annual` y `evolvy_pro_monthly` al entitlement `pro` y al offering actual.
+  - Pegar `VITE_REVENUECAT_APPLE_KEY` (y `VITE_GEMINI_API_KEY`) en el grupo `evolvy_env` de Codemagic → lanzar el build final (4 min) con las 3 mejoras UX + pagos de Apple activos.
 - [ ] **2. Ficha del App Store y Envío a Revisión (15 min):**
-  - Redimensionar los 6 posters US al tamaño exacto de iPhone 6.7"/6.9" (`1290×2796` / `1320×2868`) con `sharp`.
-  - Completar subtítulo, keywords, descripción, privacidad, edad y cuenta demo → pulsar **Enviar a revisión** (24–48 h).
+  - Subir los 5 posters de `Evolvy/app_store_assets/iphone/`, pegar subtítulo, keywords, descripción, privacidad, edad y cuenta demo → seleccionar build final + 2 suscripciones → **Enviar a revisión** (24–48 h).
 - [ ] **3. Apple Small Business Program (3 min):**
   - Solicitar reducción de comisión de Apple del **30% al 15%**.
-- [ ] **4. Distribución US (YouTube Shorts + GeeLark US):**
+- [ ] **4. Actualización Android `v1.0.5` (cuando quieras, ~5 min):**
+  - Subir las 3 mejoras de hoy a Google Play (`versionCode 6`) + activar `minifyEnabled true` (R8) antes del 15 feb 2027.
+- [ ] **5. Distribución US (YouTube Shorts + GeeLark US):**
   - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
   - En GeeLark (`Evolvy US TikTok #1`, 🇺🇸 Nueva York, Wallet `$5.50` + IPRoyal 2 GB): probar registro limpio en TikTok tras tocar `Skip` y ver 5 vídeos como invitado.
-- [ ] *(Antes del 15 feb 2027 — `v1.0.5` Android)*: activar `minifyEnabled true` (R8) en `android/app/build.gradle`.
