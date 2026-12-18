@@ -1,5 +1,5 @@
 # 📅 Resumen del Día y Plan para Próxima Sesión (Evolvy)
-**Última actualización:** 18 de diciembre de 2026 (18:11)
+**Última actualización:** 18 de diciembre de 2026 (23:22)
 
 ---
 
@@ -68,15 +68,22 @@
 - [x] **1. RevenueCat iOS 100% conectado (`Evolvy (App Store)`):**
   - Generada y subida clave `SubscriptionKey_MN57APS6VD.p8` en RevenueCat con Bundle ID `tech.novasaas.evolvy`.
   - Creados productos `evolvy_pro_annual` y `evolvy_pro_monthly`, vinculados al entitlement `pro` y al offering `default` (`$rc_annual` y `$rc_monthly`).
-- [x] **2. Codemagic Build Final lanzado:**
-  - Añadida `VITE_REVENUECAT_APPLE_KEY` al grupo `evolvy_env` en Codemagic y lanzado el nuevo build (`main` + `Evolvy iOS (TestFlight & App Store)`) con las 3 mejoras UX + pagos Apple reales.
-- [ ] **3. Siguiente al volver — Rematar Ficha y Enviar a Revisión (10–15 min):**
-  - En App Store Connect (`Versión 1.0`): subir las 5 capturas de `Evolvy/app_store_assets/iphone/` en *Vistas previas de la app y capturas de pantalla*, pegar los textos (promocional, descripción, keywords, soporte, marketing, copyright `2026 NovaSaaS`) y seleccionar abajo el nuevo build + las 2 suscripciones.
-  - Completar *Información de la app* (subtítulo, clasificación por edad, categoría Salud y Forma Física), *Privacidad de la app*, *Precio (Gratis)* y cuenta demo en *Revisión de apps* → **Añadir a revisión → Enviar a revisión** (24–48 h).
-- [ ] **4. Apple Small Business Program (3 min):**
-  - Solicitar reducción de comisión de Apple del **30% al 15%**.
-- [ ] **5. Actualización Android `v1.0.5` (cuando quieras, ~5 min):**
-  - Subir las 3 mejoras UX a Google Play (`versionCode 6`) + activar `minifyEnabled true` (R8) antes del 15 feb 2027.
-- [ ] **6. Distribución US (YouTube Shorts + GeeLark US):**
+- [x] **2. Codemagic Build Final (`1.0 (4)`) COMPLETADO:**
+  - Añadida `VITE_REVENUECAT_APPLE_KEY` al grupo `evolvy_env` en Codemagic y compilado el build `1.0 (4)` con las 3 mejoras UX + pagos Apple reales.
+- [x] **3. Evolvy iOS ENVIADA A REVISIÓN EN EL APP STORE (`1.0 Pendiente de revisión`):** 🎉🚀
+  - Generados posters exactos para iPhone 6.1"/6.3" (`1179×2556` en `app_store_assets/iphone_6_1/`) e iPad 13" (`2064×2752` en `app_store_assets/ipad_13/`).
+  - Ficha completa en Inglés EE. UU. (*Gym & Strength Tracker: Evolvy*, subtítulo `AI Coach, Sets & Recovery Map`, keywords, descripción, URLs, copyright `2026 NovaSaaS`, edad `4+`, privacidad publicada, precio `Gratis`, 174 países/regiones excluyendo China continental, build `1.0 (4)` seleccionado).
+  - Enviada a revisión de Apple (`1 artículo enviado`, respuesta estimada en 24–48 h).
+
+---
+
+## 🎯 Próximos Pasos — Sábado 19 de diciembre de 2026
+
+- [ ] **1. Seguimiento Apple Review + Apple Small Business Program (3 min):**
+  - Revisar correo de Apple (si piden adjuntar explícitamente las suscripciones `evolvy_pro_annual` / `evolvy_pro_monthly` en el envío o cualquier detalle, responder al instante).
+  - Solicitar reducción de comisión de Apple del **30% al 15%** en el Apple Small Business Program.
+- [ ] **2. Actualización Android `v1.0.5` (~5 min):**
+  - Subir las 3 mejoras UX (Coach Sam IA + Plan Semanal + SplashIntro) a Google Play (`versionCode 6`) + activar `minifyEnabled true` (R8) antes del 15 feb 2027.
+- [ ] **3. Distribución US (YouTube Shorts + GeeLark US):**
   - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
   - En GeeLark (`Evolvy US TikTok #1`, 🇺🇸 Nueva York, Wallet `$5.50` + IPRoyal 2 GB): probar registro limpio en TikTok tras tocar `Skip` y ver 5 vídeos como invitado.
