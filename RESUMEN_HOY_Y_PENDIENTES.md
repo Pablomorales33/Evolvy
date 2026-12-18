@@ -1,5 +1,5 @@
 # 📅 Resumen del Día y Plan para Próxima Sesión (Evolvy)
-**Última actualización:** 17 de diciembre de 2026 (22:41)
+**Última actualización:** 18 de diciembre de 2026 (18:11)
 
 ---
 
@@ -63,17 +63,20 @@
 
 ---
 
-## 🚀 Plan para Mañana — Viernes 18 de diciembre de 2026 (¡Enviar Evolvy al App Store!)
+## 🚀 Progreso de Hoy — Viernes 18 de diciembre de 2026
 
-- [ ] **1. Conectar iOS en RevenueCat + Build Final en Codemagic (10 min):**
-  - En RevenueCat (`Evolvy`): añadir app **App Store** (`tech.novasaas.evolvy`), vincular `evolvy_pro_annual` y `evolvy_pro_monthly` al entitlement `pro` y al offering actual.
-  - Pegar `VITE_REVENUECAT_APPLE_KEY` (y `VITE_GEMINI_API_KEY`) en el grupo `evolvy_env` de Codemagic → lanzar el build final (4 min) con las 3 mejoras UX + pagos de Apple activos.
-- [ ] **2. Ficha del App Store y Envío a Revisión (15 min):**
-  - Subir los 5 posters de `Evolvy/app_store_assets/iphone/`, pegar subtítulo, keywords, descripción, privacidad, edad y cuenta demo → seleccionar build final + 2 suscripciones → **Enviar a revisión** (24–48 h).
-- [ ] **3. Apple Small Business Program (3 min):**
+- [x] **1. RevenueCat iOS 100% conectado (`Evolvy (App Store)`):**
+  - Generada y subida clave `SubscriptionKey_MN57APS6VD.p8` en RevenueCat con Bundle ID `tech.novasaas.evolvy`.
+  - Creados productos `evolvy_pro_annual` y `evolvy_pro_monthly`, vinculados al entitlement `pro` y al offering `default` (`$rc_annual` y `$rc_monthly`).
+- [x] **2. Codemagic Build Final lanzado:**
+  - Añadida `VITE_REVENUECAT_APPLE_KEY` al grupo `evolvy_env` en Codemagic y lanzado el nuevo build (`main` + `Evolvy iOS (TestFlight & App Store)`) con las 3 mejoras UX + pagos Apple reales.
+- [ ] **3. Siguiente al volver — Rematar Ficha y Enviar a Revisión (10–15 min):**
+  - En App Store Connect (`Versión 1.0`): subir las 5 capturas de `Evolvy/app_store_assets/iphone/` en *Vistas previas de la app y capturas de pantalla*, pegar los textos (promocional, descripción, keywords, soporte, marketing, copyright `2026 NovaSaaS`) y seleccionar abajo el nuevo build + las 2 suscripciones.
+  - Completar *Información de la app* (subtítulo, clasificación por edad, categoría Salud y Forma Física), *Privacidad de la app*, *Precio (Gratis)* y cuenta demo en *Revisión de apps* → **Añadir a revisión → Enviar a revisión** (24–48 h).
+- [ ] **4. Apple Small Business Program (3 min):**
   - Solicitar reducción de comisión de Apple del **30% al 15%**.
-- [ ] **4. Actualización Android `v1.0.5` (cuando quieras, ~5 min):**
-  - Subir las 3 mejoras de hoy a Google Play (`versionCode 6`) + activar `minifyEnabled true` (R8) antes del 15 feb 2027.
-- [ ] **5. Distribución US (YouTube Shorts + GeeLark US):**
+- [ ] **5. Actualización Android `v1.0.5` (cuando quieras, ~5 min):**
+  - Subir las 3 mejoras UX a Google Play (`versionCode 6`) + activar `minifyEnabled true` (R8) antes del 15 feb 2027.
+- [ ] **6. Distribución US (YouTube Shorts + GeeLark US):**
   - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
   - En GeeLark (`Evolvy US TikTok #1`, 🇺🇸 Nueva York, Wallet `$5.50` + IPRoyal 2 GB): probar registro limpio en TikTok tras tocar `Skip` y ver 5 vídeos como invitado.
