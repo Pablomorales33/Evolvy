@@ -82,8 +82,9 @@
 - [ ] **1. Seguimiento Apple Review + Apple Small Business Program (3 min):**
   - Revisar correo de Apple (si piden adjuntar explícitamente las suscripciones `evolvy_pro_annual` / `evolvy_pro_monthly` en el envío o cualquier detalle, responder al instante).
   - Solicitar reducción de comisión de Apple del **30% al 15%** en el Apple Small Business Program.
-- [ ] **2. Actualización Android `v1.0.5` (~5 min):**
+- [ ] **2. Actualización Android `v1.0.5` + Web `evolvy-8fc9a.web.app` (~5 min, todo en la misma versión):**
   - Subir las 3 mejoras UX (Coach Sam IA + Plan Semanal + SplashIntro) a Google Play (`versionCode 6`) + activar `minifyEnabled true` (R8) antes del 15 feb 2027.
+  - Desplegar la Web oficial (`npx firebase-tools deploy --only hosting --project evolvy-8fc9a`) para que **iOS, Android y Web** queden 100% en la misma versión.
 - [ ] **3. Distribución US (YouTube Shorts + GeeLark US):**
   - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
   - En GeeLark (`Evolvy US TikTok #1`, 🇺🇸 Nueva York, Wallet `$5.50` + IPRoyal 2 GB): probar registro limpio en TikTok tras tocar `Skip` y ver 5 vídeos como invitado.
