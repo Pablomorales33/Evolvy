@@ -95,6 +95,9 @@
 - [ ] **2. Actualización Android `v1.0.5` + Web `evolvy-8fc9a.web.app` (~5 min, todo en la misma versión):**
   - Subir las 3 mejoras UX (Coach Sam IA + Plan Semanal + SplashIntro) a Google Play (`versionCode 6`) + activar `minifyEnabled true` (R8) antes del 15 feb 2027.
   - Desplegar la Web oficial (`npx firebase-tools deploy --only hosting --project evolvy-8fc9a`) para que **iOS, Android y Web** queden 100% en la misma versión.
-- [ ] **3. Distribución US (YouTube Shorts + GeeLark US):**
+- [ ] **3. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
+  - Crear 1 clip corto estilo comercial de TV (5–8 seg, estética negra `#0a0a0a` + luz neón `#d7ff00`, sin barras complejas para cero fallos anatómicos) + voz ElevenLabs (`"Welcome to Evolvy. Train. Evolve. Repeat."`) + beat electrónico.
+  - Optimizarlo ligero (~500 KB–1 MB, 720p H.264) y alojarlo en **Firebase Storage** para usarlo en la bienvenida de la app (`WelcomeStoriesView`) y como vídeo fijado en TikTok US / Reels / Shorts.
+- [ ] **4. Distribución US (YouTube Shorts + GeeLark US):**
   - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
   - En GeeLark (`Evolvy US TikTok #1`, 🇺🇸 Nueva York, Wallet `$5.50` + IPRoyal 2 GB): probar registro limpio en TikTok tras tocar `Skip` y ver 5 vídeos como invitado.
