@@ -1,5 +1,5 @@
 # 📅 Resumen del Día y Plan para Próxima Sesión (Evolvy)
-**Última actualización:** 18 de diciembre de 2026 (23:22)
+**Última actualización:** 19 de diciembre de 2026 (20:05)
 
 ---
 
@@ -77,10 +77,20 @@
 
 ---
 
-## 🎯 Próximos Pasos — Sábado 19 de diciembre de 2026
+## 🎯 Progreso de Hoy — Sábado 19 de diciembre de 2026
+
+- [x] **1. Respuesta completa a Apple App Review (`Guideline 2.1 - Information Needed`) y Reenvío:**
+  - Grabado y adjuntado vídeo real en el **iPhone 14 Pro** (`1.0 (4)`) mostrando intro animado, registro de series, Coach Sam IA, eliminación de cuenta y paywall Pro.
+  - Respondidos los 7 puntos requeridos en inglés tanto en **Revisión de apps** como en **`Notas`** de `Versión 1.0`.
+  - Completados idioma y captura de revisión en **`Evolvy Pro Annual`** y preparado el borrador conjunto de suscripciones (`Evolvy Pro` + Annual + Monthly).
+  - Pulsado **`Actualizar revisión` → `Volver a enviar a revisión de apps`** (de vuelta en cola de Apple).
+
+---
+
+## 🚀 Plan para Mañana — Domingo 20 de diciembre de 2026
 
 - [ ] **1. Seguimiento Apple Review + Apple Small Business Program (3 min):**
-  - Revisar correo de Apple (si piden adjuntar explícitamente las suscripciones `evolvy_pro_annual` / `evolvy_pro_monthly` en el envío o cualquier detalle, responder al instante).
+  - Revisar correo de Apple (si aprueban `1.0 (4)`, verificar publicación automática en App Store y enviar también el borrador del grupo `Evolvy Pro` si no entró en el primer envío).
   - Solicitar reducción de comisión de Apple del **30% al 15%** en el Apple Small Business Program.
 - [ ] **2. Actualización Android `v1.0.5` + Web `evolvy-8fc9a.web.app` (~5 min, todo en la misma versión):**
   - Subir las 3 mejoras UX (Coach Sam IA + Plan Semanal + SplashIntro) a Google Play (`versionCode 6`) + activar `minifyEnabled true` (R8) antes del 15 feb 2027.
