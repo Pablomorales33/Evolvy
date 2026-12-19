@@ -92,7 +92,10 @@
 - [ ] **1. Seguimiento Apple Review + Apple Small Business Program (3 min):**
   - Revisar correo de Apple (si aprueban `1.0 (4)`, verificar publicación automática en App Store y enviar también el borrador del grupo `Evolvy Pro` si no entró en el primer envío).
   - Solicitar reducción de comisión de Apple del **30% al 15%** en el Apple Small Business Program.
-- [ ] **2. Actualización Android `v1.0.5` + Web `evolvy-8fc9a.web.app` (~5 min, todo en la misma versión):**
+- [ ] **2. Coach Sam IA al 100% (MUY IMPORTANTE — antes de compilar Android `v1.0.5` / Web):**
+  - Añadir `VITE_GEMINI_API_KEY` en `.env` (Android/Web) y en Codemagic (`evolvy_env` para iOS) para activar **Gemini 2.5 Flash en vivo** (hoy estaba usando el respaldo offline).
+  - Enriquecer `askCoachSam` con el perfil real, rutina activa y recuperación muscular del usuario.
+- [ ] **3. Actualización Android `v1.0.5` + Web `evolvy-8fc9a.web.app` (~5 min, todo en la misma versión):**
   - Subir las 3 mejoras UX (Coach Sam IA + Plan Semanal + SplashIntro) a Google Play (`versionCode 6`) + activar `minifyEnabled true` (R8) antes del 15 feb 2027.
   - Desplegar la Web oficial (`npx firebase-tools deploy --only hosting --project evolvy-8fc9a`) para que **iOS, Android y Web** queden 100% en la misma versión.
 - [ ] **3. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
