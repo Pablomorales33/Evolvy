@@ -671,6 +671,27 @@ export default function App() {
                 onAddReaction={handleAddFeedReaction}
                 onAcceptChallenge={handleAcceptChallenge}
                 userWeeklyVolume={(userProfile.totalVolumeMovedLbs % 40000) + 12000}
+                coachContext={{
+                  userName: userProfile.name,
+                  experienceLevel: userProfile.experienceLevel,
+                  goal: userProfile.primaryGoal,
+                  readinessScore: userProfile.readinessScore,
+                  streakDays: userProfile.streakDays,
+                  weeklyCompleted: userProfile.weeklyCompletedWorkouts,
+                  weeklyTarget: userProfile.weeklyWorkoutsTarget,
+                  weeklyVolume: (userProfile.totalVolumeMovedLbs % 40000) + 12000,
+                  unit,
+                  activeWorkoutTitle: activeWorkout.title,
+                  activeExercises: activeWorkout.exercises.map(
+                    (ex) => `${ex.name} (${ex.targetSetsReps})`
+                  ),
+                  primedMuscles: muscles
+                    .filter((m) => m.status === "PRIMED")
+                    .map((m) => m.name),
+                  fatiguedMuscles: muscles
+                    .filter((m) => m.status === "FATIGUED")
+                    .map((m) => m.name),
+                }}
               />
             )}
 

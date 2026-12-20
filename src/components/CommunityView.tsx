@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { DuoPartner, ActivityFeedItem, DuoChallenge } from "../types";
 import { useLanguage } from "../context/LanguageContext";
 import { haptic } from "../lib/native";
-import { askCoachSam, CoachChatMessage } from "../lib/coachAi";
+import { askCoachSam, CoachAthleteContext, CoachChatMessage } from "../lib/coachAi";
 
 interface CommunityViewProps {
   duoPartner: DuoPartner;
@@ -12,6 +12,7 @@ interface CommunityViewProps {
   onAddReaction: (feedId: string) => void;
   onAcceptChallenge: (challengeId: string) => void;
   userWeeklyVolume: number;
+  coachContext?: CoachAthleteContext;
 }
 
 export const CommunityView: React.FC<CommunityViewProps> = ({
@@ -21,6 +22,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
   onAddReaction,
   onAcceptChallenge,
   userWeeklyVolume,
+  coachContext,
 }) => {
   const { language } = useLanguage();
   const es = language === "es";
@@ -90,6 +92,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
         history: nextHistory,
         language: es ? "es" : "en",
         weeklyVolume: userWeeklyVolume,
+        context: coachContext,
       });
 
       haptic.success();
@@ -307,14 +310,14 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
           <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
             {(es
               ? [
+                  "¿Qué me toca entrenar hoy?",
                   "¿Cuánto peso subo hoy?",
                   "Me siento fatigado hoy",
-                  "¿Cuánta proteína necesito?",
                 ]
               : [
+                  "What should I train today?",
                   "How much weight should I add?",
                   "I feel fatigued today",
-                  "How much protein do I need?",
                 ]
             ).map((suggestion) => (
               <button
