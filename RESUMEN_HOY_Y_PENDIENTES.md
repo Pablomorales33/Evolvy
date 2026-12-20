@@ -1,5 +1,5 @@
 # 📅 Resumen del Día y Plan para Próxima Sesión (Evolvy)
-**Última actualización:** 19 de diciembre de 2026 (20:05)
+**Última actualización:** 20 de diciembre de 2026 (14:09)
 
 ---
 
@@ -87,20 +87,28 @@
 
 ---
 
-## 🚀 Plan para Mañana — Domingo 20 de diciembre de 2026
+## 🚀 Progreso de Hoy — Domingo 20 de diciembre de 2026
 
-- [ ] **1. Seguimiento Apple Review + Apple Small Business Program (3 min):**
-  - Revisar correo de Apple (si aprueban `1.0 (4)`, verificar publicación automática en App Store y enviar también el borrador del grupo `Evolvy Pro` si no entró en el primer envío).
-  - Solicitar reducción de comisión de Apple del **30% al 15%** en el Apple Small Business Program.
-- [ ] **2. Coach Sam IA al 100% (MUY IMPORTANTE — antes de compilar Android `v1.0.5` / Web):**
-  - Añadir `VITE_GEMINI_API_KEY` en `.env` (Android/Web) y en Codemagic (`evolvy_env` para iOS) para activar **Gemini 2.5 Flash en vivo** (hoy estaba usando el respaldo offline).
-  - Enriquecer `askCoachSam` con el perfil real, rutina activa y recuperación muscular del usuario.
-- [ ] **3. Actualización Android `v1.0.5` + Web `evolvy-8fc9a.web.app` (~5 min, todo en la misma versión):**
-  - Subir las 3 mejoras UX (Coach Sam IA + Plan Semanal + SplashIntro) a Google Play (`versionCode 6`) + activar `minifyEnabled true` (R8) antes del 15 feb 2027.
-  - Desplegar la Web oficial (`npx firebase-tools deploy --only hosting --project evolvy-8fc9a`) para que **iOS, Android y Web** queden 100% en la misma versión.
+- [x] **1. Coach Sam IA al 100% en vivo (`246531a`, `698efea`):**
+  - Actualizado `coachAi.ts` con contexto real del atleta (nombre, nivel, objetivo, Readiness %, músculos frescos/fatigados, rutina activa y ejercicios de hoy) y modelo **`gemini-3.5-flash-lite`** verificado en vivo.
+  - Configurada `VITE_GEMINI_API_KEY` en `.env` local y en **Codemagic (`evolvy_env`)** junto con `VITE_REVENUECAT_APPLE_KEY`.
+- [x] **2. iOS Build `1.0 (5)` compilado y subido a TestFlight:**
+  - Compilado y firmado en Codemagic con Coach Sam IA en vivo + pagos Apple activos (`1.0 (4)` sigue pendiente en Apple Review).
+- [x] **3. Web (`https://evolvy-8fc9a.web.app`) actualizada y en vivo:**
+  - Desplegada en Firebase Hosting (`--project evolvy-8fc9a`) con Coach Sam IA en vivo + Plan Semanal + Intro animado.
+- [x] **4. Android `v1.0.5` (`versionCode 6`) + R8 compilado y firmado:**
+  - Activado `minifyEnabled true` (cumplimiento Google Play antes de feb 2027) y generado [Evolvy-v1.0.5-release.aab](Evolvy-v1.0.5-release.aab) (16.1 MB) listo para subir a Google Play Console.
+
+---
+
+## 🎯 Siguientes Pasos
+
+- [ ] **1. Subir `Evolvy-v1.0.5-release.aab` a Google Play Console (Producción, 2 min).**
+- [ ] **2. Seguimiento Apple Review + Apple Small Business Program (3 min):**
+  - Revisar correo de Apple (y decidir si actualizar de `1.0 (4)` a `1.0 (5)` o lanzar `1.0.1` justo tras aprobar).
+  - Solicitar reducción de comisión de Apple del **30% al 15%**.
 - [ ] **3. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
-  - Crear 1 clip corto estilo comercial de TV (5–8 seg, estética negra `#0a0a0a` + luz neón `#d7ff00`, sin barras complejas para cero fallos anatómicos) + voz ElevenLabs (`"Welcome to Evolvy. Train. Evolve. Repeat."`) + beat electrónico.
-  - Optimizarlo ligero (~500 KB–1 MB, 720p H.264) y alojarlo en **Firebase Storage** para usarlo en la bienvenida de la app (`WelcomeStoriesView`) y como vídeo fijado en TikTok US / Reels / Shorts.
+  - Crear 1 clip corto estilo comercial de TV (5–8 seg, estética negra `#0a0a0a` + luz neón `#d7ff00`) + voz ElevenLabs + beat electrónico, optimizado en **Firebase Storage** para Onboarding y redes.
 - [ ] **4. Distribución US (YouTube Shorts + GeeLark US):**
   - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
   - En GeeLark (`Evolvy US TikTok #1`, 🇺🇸 Nueva York, Wallet `$5.50` + IPRoyal 2 GB): probar registro limpio en TikTok tras tocar `Skip` y ver 5 vídeos como invitado.
