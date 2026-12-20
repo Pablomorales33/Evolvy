@@ -96,15 +96,14 @@
   - Compilado y firmado en Codemagic con Coach Sam IA en vivo + pagos Apple activos (`1.0 (4)` sigue pendiente en Apple Review).
 - [x] **3. Web (`https://evolvy-8fc9a.web.app`) actualizada y en vivo:**
   - Desplegada en Firebase Hosting (`--project evolvy-8fc9a`) con Coach Sam IA en vivo + Plan Semanal + Intro animado.
-- [x] **4. Android `v1.0.5` (`versionCode 6`) + R8 compilado y firmado:**
-  - Activado `minifyEnabled true` (cumplimiento Google Play antes de feb 2027) y generado [Evolvy-v1.0.5-release.aab](Evolvy-v1.0.5-release.aab) (16.1 MB) listo para subir a Google Play Console.
+- [x] **4. Android `v1.0.5` (`versionCode 6`) + R8 compilado, firmado y enviado a Google Play:**
+  - Activado `minifyEnabled true` (cumplimiento Google Play antes de feb 2027), generado [Evolvy-v1.0.5-release.aab](Evolvy-v1.0.5-release.aab) (16.1 MB) y enviado a Producción en Google Play Console.
 
 ---
 
 ## 🎯 Siguientes Pasos
 
-- [ ] **1. Subir `Evolvy-v1.0.5-release.aab` a Google Play Console (Producción, 2 min).**
-- [ ] **2. Seguimiento Apple Review + Apple Small Business Program (3 min):**
+- [ ] **1. Seguimiento Apple Review + Apple Small Business Program (3 min):**
   - Revisar correo de Apple (y decidir si actualizar de `1.0 (4)` a `1.0 (5)` o lanzar `1.0.1` justo tras aprobar).
   - Solicitar reducción de comisión de Apple del **30% al 15%**.
 - [ ] **3. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
