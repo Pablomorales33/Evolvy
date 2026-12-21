@@ -1,5 +1,5 @@
 # 📅 Resumen del Día y Plan para Próxima Sesión (Evolvy)
-**Última actualización:** 20 de diciembre de 2026 (14:09)
+**Última actualización:** 21 de diciembre de 2026 (19:07)
 
 ---
 
@@ -101,12 +101,23 @@
 
 ---
 
+## 🏆 Hito Histórico — Lunes 21 de diciembre de 2026
+
+- [x] **¡EVOLVY APROBADA EN APPLE APP STORE (`1.0 for iOS`)!** 🎉🚀📱
+  - Enlace oficial App Store: `https://apps.apple.com/app/gym-strength-tracker-evolvy/id6848092942`
+  - Compilada, firmada y aprobada en **App Store** desde Windows sin Mac.
+
+---
+
 ## 🎯 Siguientes Pasos
 
-- [ ] **1. Seguimiento Apple Review + Apple Small Business Program (3 min):**
-  - Revisar correo de Apple (y decidir si actualizar de `1.0 (4)` a `1.0 (5)` o lanzar `1.0.1` justo tras aprobar).
-  - Solicitar reducción de comisión de Apple del **30% al 15%**.
-- [ ] **3. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
+- [ ] **1. Enviar `1.0.1` en App Store Connect (build `5` + suscripciones `Evolvy Pro`):**
+  - Crear versión `1.0.1`, seleccionar compilación **`5`** (Coach Sam IA en vivo) y enviar junto con el borrador del grupo `Evolvy Pro` (`evolvy_pro_annual` + `evolvy_pro_monthly`) para activar pagos iOS en producción.
+- [ ] **2. Añadir botón oficial del App Store en la Web (`evolvy-8fc9a.web.app`):**
+  - Integrar `https://apps.apple.com/app/gym-strength-tracker-evolvy/id6848092942` junto a Google Play y desplegar.
+- [ ] **3. Apple Small Business Program (3 min):**
+  - Solicitar reducción de comisión de Apple del **30% al 15%** (`https://developer.apple.com/app-store/small-business-program/`).
+- [ ] **4. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
   - Crear 1 clip corto estilo comercial de TV (5–8 seg, estética negra `#0a0a0a` + luz neón `#d7ff00`) + voz ElevenLabs + beat electrónico, optimizado en **Firebase Storage** para Onboarding y redes.
 - [ ] **4. Distribución US (YouTube Shorts + GeeLark US):**
   - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
