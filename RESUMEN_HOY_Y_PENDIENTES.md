@@ -1,5 +1,5 @@
 # 📅 Resumen del Día y Plan para Próxima Sesión (Evolvy)
-**Última actualización:** 21 de diciembre de 2026 (19:07)
+**Última actualización:** 23 de diciembre de 2026 (22:15)
 
 ---
 
@@ -109,16 +109,24 @@
 
 ---
 
+## 🚀 Progreso de Hoy — Miércoles 23 de diciembre de 2026
+
+- [x] **1. Evolvy `1.0` confirmado `Listo para distribución` (🟢 LIVE en App Store):**
+  - Enlace oficial activo: `https://apps.apple.com/app/gym-strength-tracker-evolvy/id6848092942`
+- [x] **2. Web Oficial (`https://evolvy-8fc9a.web.app`) actualizada con App Store + Google Play (`25134dd`):**
+  - Añadidos botones oficiales de **App Store** y **Google Play** en bienvenida, perfil y modal Pro.
+- [x] **3. Evolvy iOS `1.0.1 (7)` + Suscripciones `Evolvy Pro` enviados juntos (`4 elementos enviados`):** 🎉🔥
+  - Subida `MARKETING_VERSION` a `1.0.1` (`7ad9066`), liberados certificados antiguos en Apple Developer y compilado `1.0.1 (7)` en Codemagic con **Coach Sam IA en vivo** + **RevenueCat Apple**.
+  - Enviados juntos: `1.0.1 (7)` + `Evolvy Pro Annual` + `Evolvy Pro Monthly` + grupo `Evolvy Pro`.
+
+---
+
 ## 🎯 Siguientes Pasos
 
-- [ ] **1. Enviar `1.0.1` en App Store Connect (build `5` + suscripciones `Evolvy Pro`):**
-  - Crear versión `1.0.1`, seleccionar compilación **`5`** (Coach Sam IA en vivo) y enviar junto con el borrador del grupo `Evolvy Pro` (`evolvy_pro_annual` + `evolvy_pro_monthly`) para activar pagos iOS en producción.
-- [ ] **2. Añadir botón oficial del App Store en la Web (`evolvy-8fc9a.web.app`):**
-  - Integrar `https://apps.apple.com/app/gym-strength-tracker-evolvy/id6848092942` junto a Google Play y desplegar.
-- [ ] **3. Apple Small Business Program (3 min):**
+- [ ] **1. Apple Small Business Program (3 min):**
   - Solicitar reducción de comisión de Apple del **30% al 15%** (`https://developer.apple.com/app-store/small-business-program/`).
-- [ ] **4. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
+- [ ] **2. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
   - Crear 1 clip corto estilo comercial de TV (5–8 seg, estética negra `#0a0a0a` + luz neón `#d7ff00`) + voz ElevenLabs + beat electrónico, optimizado en **Firebase Storage** para Onboarding y redes.
-- [ ] **4. Distribución US (YouTube Shorts + GeeLark US):**
+- [ ] **3. Distribución US (YouTube Shorts + GeeLark US):**
   - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
   - En GeeLark (`Evolvy US TikTok #1`, 🇺🇸 Nueva York, Wallet `$5.50` + IPRoyal 2 GB): probar registro limpio en TikTok tras tocar `Skip` y ver 5 vídeos como invitado.
