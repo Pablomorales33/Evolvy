@@ -7,6 +7,8 @@ export const isNative = Capacitor.isNativePlatform();
 export const platform = Capacitor.getPlatform(); // 'android' | 'ios' | 'web'
 export const GOOGLE_PLAY_URL =
   "https://play.google.com/store/apps/details?id=tech.novasaas.evolvy";
+export const APP_STORE_URL =
+  "https://apps.apple.com/app/gym-strength-tracker-evolvy/id6848092942";
 
 // Public RevenueCat API Keys (configurables vía .env)
 const REVENUECAT_GOOGLE_KEY =

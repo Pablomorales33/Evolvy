@@ -3,6 +3,7 @@ import confetti from "canvas-confetti";
 import { useLanguage } from "../context/LanguageContext";
 import { haptic } from "../lib/native";
 import {
+  APP_STORE_URL,
   getDefaultPricing,
   getLocalizedPricing,
   GOOGLE_PLAY_URL,
@@ -294,15 +295,26 @@ export const ProModal: React.FC<ProModalProps> = ({
           </p>
 
           {!isNative && (
-            <a
-              href={GOOGLE_PLAY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-[#d7ff00] flex items-center justify-center gap-1.5 transition-colors"
-            >
-              <span>{es ? "Descargar App Oficial en Google Play" : "Get the Official App on Google Play"}</span>
-              <span>↗</span>
-            </a>
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-white flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <span>App Store</span>
+                <span>↗</span>
+              </a>
+              <a
+                href={GOOGLE_PLAY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-[#d7ff00] flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <span>Google Play</span>
+                <span>↗</span>
+              </a>
+            </div>
           )}
 
           {/* Legal Compliance & Restore Purchases */}

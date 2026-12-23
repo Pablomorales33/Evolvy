@@ -4,6 +4,7 @@ import confetti from "canvas-confetti";
 import { useLanguage } from "../context/LanguageContext";
 import { haptic } from "../lib/native";
 import {
+  APP_STORE_URL,
   getDefaultPricing,
   getLocalizedPricing,
   GOOGLE_PLAY_URL,
@@ -410,17 +411,30 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
           </button>
 
           {!isNative && (
-            <a
-              href={GOOGLE_PLAY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
-            >
-              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M3.609 1.814L13.793 12 3.61 22.186c-.198-.198-.31-.47-.31-.762V2.576c0-.292.112-.564.31-.762zM15.207 13.414l2.486 2.485-11.895 6.81 9.409-9.295zm0-2.828l-9.41-9.295 11.895 6.81-2.485 2.485zm1.414 1.414l3.18-1.819a1.08 1.08 0 010 1.874l-3.18 1.819v-1.874z" fill="#d7ff00"/>
-              </svg>
-              <span>{es ? "Descargar App Android en Google Play" : "Get the Android App on Google Play"}</span>
-            </a>
+            <div className="grid grid-cols-2 gap-2 w-full">
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+              >
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+                </svg>
+                <span>App Store</span>
+              </a>
+              <a
+                href={GOOGLE_PLAY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-md text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+              >
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.609 1.814L13.793 12 3.61 22.186c-.198-.198-.31-.47-.31-.762V2.576c0-.292.112-.564.31-.762zM15.207 13.414l2.486 2.485-11.895 6.81 9.409-9.295zm0-2.828l-9.41-9.295 11.895 6.81-2.485 2.485zm1.414 1.414l3.18-1.819a1.08 1.08 0 010 1.874l-3.18 1.819v-1.874z" fill="#d7ff00"/>
+                </svg>
+                <span>Google Play</span>
+              </a>
+            </div>
           )}
         </footer>
       </div>
@@ -1367,15 +1381,27 @@ export const WelcomeStoriesView: React.FC<WelcomeStoriesViewProps> = ({
         </button>
 
         {!isNative && (
-          <a
-            href={GOOGLE_PLAY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-center text-[11px] text-[#d7ff00] hover:underline font-bold flex items-center justify-center gap-1.5 pb-1"
-          >
-            <span>{es ? "Disponible en Google Play (Android)" : "Get Evolvy on Google Play (Android)"}</span>
-            <span>↗</span>
-          </a>
+          <div className="flex items-center justify-center gap-4 text-[11px] font-bold pb-1">
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-[#d7ff00] hover:underline flex items-center gap-1"
+            >
+              <span>{es ? "App Store (iOS)" : "Get on App Store"}</span>
+              <span>↗</span>
+            </a>
+            <span className="text-white/25">•</span>
+            <a
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#d7ff00] hover:underline flex items-center gap-1"
+            >
+              <span>{es ? "Google Play (Android)" : "Get on Google Play"}</span>
+              <span>↗</span>
+            </a>
+          </div>
         )}
       </footer>
     </div>
