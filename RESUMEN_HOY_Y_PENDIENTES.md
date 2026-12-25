@@ -121,12 +121,39 @@
 
 ---
 
+## 🚀 Progreso de Hoy — Viernes 25 de diciembre de 2026
+
+- [x] **1. YouTube Shorts (`@getevolvy`) optimizado y con tracción orgánica:**
+  - Confirmadas **+1,370 visualizaciones** en los primeros 6 Shorts (el #02 superó las 730 vistas).
+  - Actualizados los **Enlaces del canal** en YouTube Studio (`Personalización -> Perfil -> Enlaces`) con **Google Play (Android)** y **App Store (iPhone)** (`https://apps.apple.com/app/gym-strength-tracker-evolvy/id6848092942`).
+  - Iniciada la subida y programación de los Shorts v2 (`#11`–`#20`) con sus portadas de `Evolvy/marketing/covers/` y enlaces iOS + Android + Web.
+- [x] **2. GeeLark US & TextVerified:**
+  - Restaurado perfil `1. Evolvy US TikTok #1` y cargados **`$2.50`** en TextVerified (saldo actual restante: **`$1.75`**).
+  - Pausado TikTok US en GeeLark temporalmente tras bloqueo en registro reciclado, priorizando YouTube Shorts y estrategia de promoción dirigida a EE. UU.
+- [x] **3. Verificado TikTok Promote Web hacia EE. UU. (listo para cuando Apple apruebe `1.0.1`):**
+  - Confirmado que desde el navegador web de TikTok (`Recarga y ahorra`, sin comisión 30% de Apple/Google) **sí permite segmentar ciudades/estados de EE. UU.** (Miami, etc.).
+- [x] **4. Perfil de LinkedIn optimizado como Indie Hacker / Solopreneur:**
+  - URL limpia actualizada a `https://www.linkedin.com/in/pablo-morales-novasaas/`.
+  - Publicado post de lanzamiento de **Evolvy** con video en inglés y fijado en **Destacados** junto con `https://novasaas.tech/`.
+  - Limpiadas experiencias antiguas (`Fiverr`, `Company: Self-Employed`), vinculada experiencia principal **`Solo Founder & Indie Hacker`** a **`Novasaas.tech`**, actualizado **Acerca de**, **Educación**, **Idiomas** y **Aptitudes** (`Google Stitch`, `Google AI Studio`, `React`, `TypeScript`, `Capacitor`, `Firebase`, `Gemini AI`, `Mobile App Development`).
+  - Creada imagen oficial de producto ([evolvy_linkedin_card.jpg](marketing/evolvy_linkedin_card.jpg)) y actualizada ficha de proyecto **Evolvy** (`oct. 2026 – Actualidad`, asociada a `Novasaas.tech`).
+- [x] **5. Web matriz `https://novasaas.tech/` actualizada y desplegada en vivo:**
+  - Agregada **Evolvy** como **App #1 Oficial (`APP #1 · iOS & ANDROID`)** en `data.ts` (ES/EN) y `MetaLabWorkShowcase.tsx` con enlace a `https://evolvy.fit` y su nueva imagen oficial.
+  - Verificados `npm run lint` (`0` errores), `npm run build` y `firebase-tools deploy --only hosting --project pablom-novasaas-portfolio`.
+
+---
+
 ## 🎯 Siguientes Pasos
 
-- [ ] **1. Apple Small Business Program (3 min):**
+- [ ] **⏰ RECORDATORIO — Lunes 28 de diciembre de 2026 (en 3 días):**
+  - **1) Revisar App Store Connect:** Confirmar que Apple ya aprobó **`1.0.1` + `Evolvy Pro` (`Annual` / `Monthly`)**.
+  - **2) Lanzar 1ª prueba TikTok Promote Web + evaluar Apple Ads Advanced ($100 crédito promo):**
+    - En TikTok Promote hacerlo desde el **navegador web** (sin pagar comisión extra del 30%).
+    - Objetivo: **Más visitas al sitio web** -> `https://evolvy.fit/` (botón *Descargar* / *Más información*).
+    - Segmentación: **Estados Unidos** (ciudades/estados clave como Miami/Florida, Los Ángeles/CA, NYC, Austin/TX), **18–44 años**, intereses **Fitness / Gym / Weightlifting**.
+    - Video: uno de los v2 en inglés US (`#01`, `#02` o `#11`), prueba pequeña de **5–10 € durante 2 días**.
+- [ ] **3. Apple Small Business Program (3 min):**
   - Solicitar reducción de comisión de Apple del **30% al 15%** (`https://developer.apple.com/app-store/small-business-program/`).
-- [ ] **2. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
+- [ ] **4. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
   - Crear 1 clip corto estilo comercial de TV (5–8 seg, estética negra `#0a0a0a` + luz neón `#d7ff00`) + voz ElevenLabs + beat electrónico, optimizado en **Firebase Storage** para Onboarding y redes.
-- [ ] **3. Distribución US (YouTube Shorts + GeeLark US):**
-  - Programar **Shorts v2 App-Showcase (`#11` al `#20`)** en YouTube Shorts `@getevolvy`.
-  - En GeeLark (`Evolvy US TikTok #1`, 🇺🇸 Nueva York, Wallet `$5.50` + IPRoyal 2 GB): probar registro limpio en TikTok tras tocar `Skip` y ver 5 vídeos como invitado.
+- [ ] **5. Completar subida/programación de Shorts `#12`–`#20`** en `@getevolvy` (y opcionalmente probar Instagram Reels US en GeeLark o teléfono físico secundario para TikTok US).
