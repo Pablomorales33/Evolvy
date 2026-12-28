@@ -143,17 +143,28 @@
 
 ---
 
+## 🏆 Progreso de Hoy — Lunes 28 de diciembre de 2026
+
+- [x] **1. ¡Apple `1.0.1` + Suscripciones `Evolvy Pro` APROBADAS y en vivo!** 🎉🚀
+  - En App Store Connect: **`1.0.1`** en verde (**`Listo para distribución`**).
+  - Grupo **`Evolvy Pro`**, **`Evolvy Pro Annual`** (`evolvy_pro_annual`, 1 año) y **`Evolvy Pro Monthly`** (`evolvy_pro_monthly`, 1 mes) todos en verde (**`Aprobada`**).
+- [x] **2. Apple App Store Small Business Program (comisión del 15%):**
+  - Enviada solicitud oficial para `Team ID V6UP6LS7PZ` (*"Thank you for your submission"*). Pendiente de confirmación por correo.
+- [x] **3. Apple Ads Advanced (`NovaSaaS Studio`) configurado:**
+  - Vinculada la cuenta principal de App Store Connect (`Pablo Morales|21495979505|1`) en `https://app.searchads.apple.com/`.
+  - Configurada facturación (`Spain`, `EUR`, `Europe/Madrid`, `Pablo Guillermo Morales`) y tarjeta guardada.
+  - Iniciada campaña `Evolvy US - Core Keywords` (**`Resultados de búsqueda`** + **`Estados Unidos`**), pausada antes de publicar para verificar el crédito promocional.
+
+---
+
 ## 🎯 Siguientes Pasos
 
-- [ ] **⏰ RECORDATORIO — Lunes 28 de diciembre de 2026 (en 3 días):**
-  - **1) Revisar App Store Connect:** Confirmar que Apple ya aprobó **`1.0.1` + `Evolvy Pro` (`Annual` / `Monthly`)**.
-  - **2) Lanzar 1ª prueba TikTok Promote Web + evaluar Apple Ads Advanced ($100 crédito promo):**
-    - En TikTok Promote hacerlo desde el **navegador web** (sin pagar comisión extra del 30%).
-    - Objetivo: **Más visitas al sitio web** -> `https://evolvy.fit/` (botón *Descargar* / *Más información*).
-    - Segmentación: **Estados Unidos** (ciudades/estados clave como Miami/Florida, Los Ángeles/CA, NYC, Austin/TX), **18–44 años**, intereses **Fitness / Gym / Weightlifting**.
-    - Video: uno de los v2 en inglés US (`#01`, `#02` o `#11`), prueba pequeña de **5–10 € durante 2 días**.
-- [ ] **3. Apple Small Business Program (3 min):**
-  - Solicitar reducción de comisión de Apple del **30% al 15%** (`https://developer.apple.com/app-store/small-business-program/`).
+- [ ] **1. Verificar crédito promocional en Apple Ads (`https://app.searchads.apple.com/`):**
+  - Entrar en **`Pablo Guillermo M. v -> Ajustes -> Facturación`** y comprobar si ya aparece el crédito promocional (~$100 USD / equivalente EUR).
+  - Si está activo (o si decides probar con tope bajo de 3–5 €/día), terminar la campaña `Evolvy US - Core Keywords` con **`Gestionar pujas`** (límite por toque CPT y palabras clave exactas: `gym tracker`, `workout log`, `progressive overload`, `lifting log`, `hypertrophy`).
+- [ ] **2. Lanzar 1ª prueba TikTok Promote Web hacia EE. UU. (ahora que `Evolvy Pro` ya está en vivo):**
+  - Desde **navegador web** (sin comisión 30%), objetivo **"Más visitas al sitio web"** -> `https://evolvy.fit/`.
+  - Segmentación: **Estados Unidos** (Florida/Miami, California/LA, NYC, Texas/Austin), **18–44 años**, intereses **Fitness / Gym / Weightlifting**, prueba pequeña (5–10 € / 2 días) con un video v2 (`#01`, `#02` o `#11`).
+- [ ] **3. Completar subida/programación de Shorts `#12`–`#20`** en YouTube `@getevolvy` (usando `https://evolvy.fit/` en la descripción).
 - [ ] **4. Vídeo corto personalizado "Welcome to Evolvy" (Muse Video 2 + ElevenLabs):**
   - Crear 1 clip corto estilo comercial de TV (5–8 seg, estética negra `#0a0a0a` + luz neón `#d7ff00`) + voz ElevenLabs + beat electrónico, optimizado en **Firebase Storage** para Onboarding y redes.
-- [ ] **5. Completar subida/programación de Shorts `#12`–`#20`** en `@getevolvy` (y opcionalmente probar Instagram Reels US en GeeLark o teléfono físico secundario para TikTok US).
