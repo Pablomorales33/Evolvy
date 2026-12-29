@@ -157,12 +157,25 @@
 
 ---
 
+## 🏆 Progreso de Hoy — Martes 29 de diciembre de 2026
+
+- [x] **1. Precios unificados en iOS, Android y Web:**
+  - Ajustados en **Google Play Console** (`evolvy_pro_annual` y `evolvy_pro_monthly`) a **`$39.99` / `$6.99`** (EE. UU.) y **`39,99 €` / `6,99 €`** (España), igualando el precio exacto de App Store y Web (`https://evolvy.fit/`).
+- [x] **2. ¡Crédito promocional de $100 USD confirmado + 1ª campaña Apple Ads US lanzada!** 🎉🚀
+  - Confirmado correo oficial de Apple Ads con **$100 USD de regalo** abonados en la cuenta.
+  - Creada la campaña **`Evolvy US`** en `https://app.searchads.apple.com/`:
+    - **Ubicación y país:** `Resultados de búsqueda` en **Estados Unidos**.
+    - **Presupuesto diario:** **`€7.00 / día`** | **Estrategia:** `Gestionar pujas` (`€0.85` máx por toque, `Search Match` desactivado).
+    - **12 palabras clave en concordancia Exacta:** `[gym tracker]`, `[workout log]`, `[workout tracker]`, `[workout planner]`, `[gym workout]`, `[strength training tracker]`, `[progressive overload]`, `[hypertrophy tracker]`, `[weightlifting log]`, `[lifting log]`, `[gym workout log]`, `[ai workout coach]`.
+
+---
+
 ## 🎯 Siguientes Pasos
 
-- [ ] **1. Verificar crédito promocional en Apple Ads (`https://app.searchads.apple.com/`):**
-  - Entrar en **`Pablo Guillermo M. v -> Ajustes -> Facturación`** y comprobar si ya aparece el crédito promocional (~$100 USD / equivalente EUR).
-  - Si está activo (o si decides probar con tope bajo de 3–5 €/día), terminar la campaña `Evolvy US - Core Keywords` con **`Gestionar pujas`** (límite por toque CPT y palabras clave exactas: `gym tracker`, `workout log`, `progressive overload`, `lifting log`, `hypertrophy`).
-- [ ] **2. Lanzar 1ª prueba TikTok Promote Web hacia EE. UU. (ahora que `Evolvy Pro` ya está en vivo):**
+- [ ] **1. Revisar resultados de `Evolvy US` en Apple Ads (en 24–48h — jueves 31 de diciembre):**
+  - Ver impresiones, toques, descargas y CPA por palabra clave en `https://app.searchads.apple.com/`.
+  - Ajustar pujas (subir ligeramente si alguna palabra clave buena no tiene impresiones a `€0.85`, pausar las que no conviertan).
+- [ ] **2. Lanzar 1ª prueba TikTok Promote Web hacia EE. UU.:**
   - Desde **navegador web** (sin comisión 30%), objetivo **"Más visitas al sitio web"** -> `https://evolvy.fit/`.
   - Segmentación: **Estados Unidos** (Florida/Miami, California/LA, NYC, Texas/Austin), **18–44 años**, intereses **Fitness / Gym / Weightlifting**, prueba pequeña (5–10 € / 2 días) con un video v2 (`#01`, `#02` o `#11`).
 - [ ] **3. Completar subida/programación de Shorts `#12`–`#20`** en YouTube `@getevolvy` (usando `https://evolvy.fit/` en la descripción).
